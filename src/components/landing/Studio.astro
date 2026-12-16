@@ -14,7 +14,7 @@ const quote = t.testimonials.items[0];
   <Encabezado id="studio-title" index="(05)" label={s.label} meta={s.meta} title={s.title} />
 
   <div class="grid lg:grid-cols-[560px_1fr] gap-12 items-start">
-    <Foto label={s.photo} class="aspect-[4/3] w-full" />
+    <Foto label={s.photo} src="/stgo.avif" alt={s.photoAlt} width={800} height={1000} class="aspect-[4/3] w-full" />
     <div class="flex flex-col gap-8 items-start">
       <p class="t-body-l">{s.body}</p>
       <ul class="t-label text-bu-muted">

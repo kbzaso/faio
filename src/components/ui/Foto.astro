@@ -9,17 +9,20 @@ interface Props {
   src?: string;
   alt?: string;
   loading?: 'eager' | 'lazy';
+  /** Tamaño real de la imagen, para reservar el espacio (por defecto 1600×900). */
+  width?: number;
+  height?: number;
   class?: string;
 }
-const { label, src, alt = '', loading = 'lazy', class: className } = Astro.props;
+const { label, src, alt = '', loading = 'lazy', width = 1600, height = 900, class: className } = Astro.props;
 ---
 <div class:list={['relative overflow-hidden border border-bu-subtle bg-hormigon-900 flex items-center justify-center p-4', className]}>
   {src
     ? <img
         src={src}
         alt={alt}
-        width="1600"
-        height="900"
+        width={width}
+        height={height}
         loading={loading}
         decoding="async"
         class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 transition-[filter,scale] duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.03]"
