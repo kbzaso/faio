@@ -1,0 +1,18 @@
+---
+// Contacto (Figma 9:100): cierre de página, una sola acción sobre bloque de acento.
+// La acción abre el formulario en un modal (Contact.astro), que envía por Web3Forms.
+import Button from '../ui/Button.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n';
+const c = useTranslations(getLangFromUrl(Astro.url)).landing.contact;
+---
+<section id="contact" aria-labelledby="contact-title" class="bu-dark bg-bu-bg-accent text-bu-on-accent px-6 py-16 lg:px-12 lg:py-24 flex flex-col gap-12 scroll-mt-16 lg:scroll-mt-[88px]">
+  <div class="t-label flex justify-between gap-4">
+    <p>{c.meta}</p>
+    <p>{c.site}</p>
+  </div>
+  <h2 id="contact-title" class="t-display-xl">{c.title}</h2>
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+    <p class="t-body-l max-w-[560px]">{c.body}</p>
+    <Button variant="inverso" data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog">{c.cta}</Button>
+  </div>
+</section>

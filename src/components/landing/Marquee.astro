@@ -1,0 +1,15 @@
+---
+/** Cinta de servicios (Figma 5:34). En web se anima en loop horizontal. */
+import { getLangFromUrl, useTranslations } from '../../i18n';
+const t = useTranslations(getLangFromUrl(Astro.url));
+const words = t.landing.marquee;
+// Suficientes repeticiones para cubrir pantallas anchas; la segunda mitad es copia exacta.
+const run = Array.from({ length: 4 }, () => words).flat();
+---
+<div class="bu-dark bg-bu-bg-accent text-bu-on-accent h-16 overflow-hidden flex items-center" aria-label={words.join(' / ')} role="img">
+  <div class="bu-marquee-track flex shrink-0 whitespace-pre" aria-hidden="true">
+    {[0, 1].map(() => (
+      <p class="t-display-s !text-[2.5rem] shrink-0 pl-8">{run.map((w) => `${w}  /  `).join('')}</p>
+    ))}
+  </div>
+</div>

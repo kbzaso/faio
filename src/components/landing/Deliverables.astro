@@ -1,0 +1,21 @@
+---
+// 04 Qué entregamos (Figma 10:191): celdas con borde visible (Entregable 9:93).
+import Encabezado from '../ui/Encabezado.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n';
+const d = useTranslations(getLangFromUrl(Astro.url)).landing.deliverables;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section aria-labelledby="deliverables-title" class="bu-light px-6 py-16 lg:px-12 lg:py-24 flex flex-col gap-16">
+  <Encabezado id="deliverables-title" index="(04)" label={d.label} meta={d.meta} title={d.title} />
+  <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {d.items.map((item, i) => (
+      <li data-reveal class="border-2 border-bu-strong p-8 min-h-[300px] flex flex-col justify-between gap-10">
+        <span class="t-label text-bu-accent">E.{pad(i + 1)}</span>
+        <div class="flex flex-col gap-3">
+          <h3 class="t-display-s">{item.title}</h3>
+          <p class="t-body-m text-bu-muted">{item.desc}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

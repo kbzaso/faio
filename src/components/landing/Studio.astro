@@ -1,0 +1,42 @@
+---
+// 05 Estudio (Figma 10:232): presentación, clientes y testimonio.
+import Encabezado from '../ui/Encabezado.astro';
+import Foto from '../ui/Foto.astro';
+import Button from '../ui/Button.astro';
+import { works } from '../../data/work';
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n';
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const s = t.landing.studio;
+const quote = t.testimonials.items[0];
+---
+<section id="studio" aria-labelledby="studio-title" class="bu-dark px-6 py-16 lg:px-12 lg:py-24 flex flex-col gap-16">
+  <Encabezado id="studio-title" index="(05)" label={s.label} meta={s.meta} title={s.title} />
+
+  <div class="grid lg:grid-cols-[560px_1fr] gap-12 items-start">
+    <Foto label={s.photo} class="aspect-[4/3] w-full" />
+    <div class="flex flex-col gap-8 items-start">
+      <p class="t-body-l">{s.body}</p>
+      <ul class="t-label text-bu-muted">
+        {s.disciplines.map((d) => <li>{d}</li>)}
+      </ul>
+      <Button variant="secundario" href={localizePath('/about', lang)}>{s.cta}</Button>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4">
+    <p class="t-label text-bu-muted">{s.clients}</p>
+    <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+      {works.map((w) => (
+        <li class="border border-bu-subtle h-[160px] flex items-center justify-center p-4">
+          <span class="t-display-s text-center">{w.title}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <figure class="border-t border-bu-subtle pt-8 flex flex-col gap-4">
+    <blockquote class="t-display-s max-w-[960px]">«{quote.quote}»</blockquote>
+    <figcaption class="t-label text-bu-muted">{quote.author}, {quote.role}</figcaption>
+  </figure>
+</section>

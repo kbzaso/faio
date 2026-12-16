@@ -1,12 +1,28 @@
 ---
-// The home page: the work grid and the contact form. Process, Services and About
-// live on their own routes (/process, /services, /about and their /es/ twins).
+// Landing (Figma "Landing — FAIO", 10:67). Process, Services and About keep
+// their own routes (/process, /services, /about and their /es/ twins).
 import Nav from './Nav.astro';
+import Hero from './landing/Hero.astro';
+import Marquee from './landing/Marquee.astro';
 import Work from './Work.astro';
+import Method from './landing/Method.astro';
+import Philosophy from './landing/Philosophy.astro';
+import Deliverables from './landing/Deliverables.astro';
+import Studio from './landing/Studio.astro';
+import ContactCta from './landing/ContactCta.astro';
 import Contact from './Contact.astro';
 import Footer from './Footer.astro';
 ---
 <Nav />
-<Work />
+<main class="landing">
+  <Hero />
+  <Marquee />
+  <Work />
+  <Method />
+  <Philosophy />
+  <Deliverables />
+  <Studio />
+  <ContactCta />
+</main>
 <Contact />
 <Footer />

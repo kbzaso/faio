@@ -1,0 +1,20 @@
+---
+// 03 Filosofía (Figma 10:178): la fractura dorada cruza la sección.
+import Tag from '../ui/Tag.astro';
+import fractura from '../../assets/fractura.svg';
+import { getLangFromUrl, useTranslations } from '../../i18n';
+const p = useTranslations(getLangFromUrl(Astro.url)).landing.philosophy;
+---
+<section aria-labelledby="philosophy-title" class="bu-dark bg-hormigon-900 relative overflow-hidden px-6 py-16 lg:px-12 lg:py-24 flex flex-col gap-12">
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <Tag>{p.tag}</Tag>
+    <p class="t-label text-bu-muted whitespace-pre-wrap">{p.meta}</p>
+  </div>
+  <h2 id="philosophy-title" class="t-display-xl">
+    {p.title.map((line) => <span class="block">{line}</span>)}
+  </h2>
+  <div class="flex justify-end">
+    <p class="t-body-l max-w-[560px]">{p.body}</p>
+  </div>
+  <img src={fractura.src} alt="" aria-hidden="true" width={fractura.width} height={fractura.height} class="pointer-events-none absolute inset-0 w-full h-full" />
+</section>

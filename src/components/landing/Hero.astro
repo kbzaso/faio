@@ -1,0 +1,53 @@
+---
+// 00 Hero (Figma 10:68): bloque de acento con foto y cita + lo que hacemos.
+import Button from '../ui/Button.astro';
+import Tag from '../ui/Tag.astro';
+import Foto from '../ui/Foto.astro';
+import { getLangFromUrl, useTranslations, localizePath } from '../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const h = t.landing.hero;
+const home = localizePath('/', lang);
+---
+<section class="bu-light pt-16 lg:pt-[88px] lg:h-[min(900px,100svh)] lg:min-h-[720px] flex">
+  <div class="w-full grid lg:grid-cols-[39fr_61fr]">
+    <!-- Bloque acento -->
+    <div class="bu-dark bg-bu-bg-accent text-bu-on-accent border-b-4 lg:border-b-0 lg:border-r-4 border-antracita-800 p-6 lg:p-12 flex flex-col gap-6 min-h-0">
+      <div class="t-label flex justify-between gap-4">
+        <p>{h.metaLeft}</p>
+        <p>{h.metaRight}</p>
+      </div>
+      <Foto label={h.photo} class="flex-1 min-h-[260px] !bg-antracita-800 !border-concreto-400" />
+      <p class="t-display-s">{h.quote}</p>
+    </div>
+
+    <!-- Contenido -->
+    <div class="p-6 lg:p-12 flex flex-col justify-between gap-10 min-w-0">
+      <div class="flex items-center justify-between gap-4">
+        <p class="t-label text-bu-muted">{h.whatWeDo}</p>
+        <Tag>{h.location}</Tag>
+      </div>
+
+      <h1 class="sr-only">{t.meta.title}</h1>
+      <ul class="@container border-b-2 border-bu-strong">
+        {h.services.map((s) => (
+          <li class="flex items-center justify-between gap-4 border-t-2 border-bu-strong py-3">
+            <span class="t-display-l !text-[min(8rem,15.5cqi)] whitespace-nowrap">{s.name}</span>
+            <span class="t-label text-bu-muted text-right shrink-0 hidden sm:block">
+              {s.items.map((i) => <span class="block">{i}</span>)}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+        <p class="t-body-m max-w-[380px]">{h.body}</p>
+        <div class="flex flex-wrap gap-4">
+          <Button href={`${home}#work`}>{h.ctaPrimary}</Button>
+          <Button variant="secundario" href={`${home}#contact`}>{h.ctaSecondary}</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

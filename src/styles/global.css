@@ -9,16 +9,17 @@
   --color-antracita: #2C2C2A;    /* Antracita — estructura, ~30% */
   --color-tierra: #D85A30;       /* Tierra quemada — acento, ~8% */
   --color-fractura: #EF9F27;     /* Fractura dorada — firma, ≤2%. Línea, nunca superficie */
-  --color-piedra: #D3D1C7;       /* Piedra — bordes y divisores */
-  --color-ceniza: #5F5E5A;       /* Ceniza — texto secundario */
-  --color-tierra-profunda: #993C1D; /* Tierra profunda — links sobre claro */
-  --color-grafito: #444441;      /* Grafito — superficies elevadas en oscuro */
+  /* Alias heredados: apuntan a los valores de Brutalismo urbano. */
+  --color-piedra: #C9C6BC;       /* = concreto/200 */
+  --color-ceniza: #4A4A46;       /* = grafito/600 (texto secundario sobre claro) */
+  --color-tierra-profunda: #A8401D; /* = tierra/700 */
+  --color-grafito: #4A4A46;      /* = grafito/600 */
 
-  --font-display: 'Iosevka Charon Mono', ui-monospace, 'SFMono-Regular', monospace;
-  --font-body: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Helvetica Neue', sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Archivo Variable', 'Archivo', 'Helvetica Neue', sans-serif;
   --font-hand: var(--font-display);
-  --font-mark: 'Bitcount Single Variable', 'JetBrains Mono', monospace;
-  --font-mono: 'Iosevka Charon Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mark: var(--font-display);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -36,33 +37,31 @@
 
 :root {
   --surface: #F1EFE8;
-  --surface-raised: #D3D1C7;
+  --surface-raised: #C9C6BC;
   --ink: #2C2C2A;
-  --ink-2: #5F5E5A;
-  --line: #D3D1C7;
-  --link: #993C1D;
+  --ink-2: #4A4A46;
+  --line: #8A8880;
+  --link: #A8401D;
 }
 
 /* Sección inversa: antracita como base, grafito elevado, el dorado
    gana protagonismo como texto destacado. */
 .on-dark {
   --surface: #2C2C2A;
-  --surface-raised: #444441;
+  --surface-raised: #4A4A46;
   --ink: #F1EFE8;
-  --ink-2: #B9B7AD;
-  --line: #444441;
-  --link: #EF9F27;
+  --ink-2: #8A8880;
+  --line: #4A4A46;
+  --link: #D85A30;
   background: var(--surface);
   color: var(--ink);
 }
 
-/* Barra de navegación: contrasta con lo que tiene debajo. Antracita sobre
-   secciones claras (.on-dark por defecto), crema sobre secciones oscuras. */
+/* Barra de navegación: hereda el modo de la sección que tiene debajo
+   (Layout alterna .bu-light / .bu-dark al hacer scroll). */
 .site-nav {
-  background: rgb(241 239 232 / 0.88);
   transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
 }
-.site-nav.on-dark { background: rgb(44 44 42 / 0.88); }
 
 /* ── Base ── */
 @layer base {
@@ -110,7 +109,7 @@
   img, svg { display: block; }
 
   /* Superficies del navegador, con la paleta */
-  ::selection { background: #EF9F27; color: #2C2C2A; }
+  ::selection { background: #D85A30; color: #141413; }
 
   :focus-visible {
     outline: 2px solid var(--link);
@@ -122,62 +121,54 @@
 
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: #F1EFE8; }
-  ::-webkit-scrollbar-thumb { background: #D3D1C7; border: 2px solid #F1EFE8; border-radius: 0; }
+  ::-webkit-scrollbar-thumb { background: #8A8880; border: 2px solid #F1EFE8; border-radius: 0; }
   ::-webkit-scrollbar-thumb:hover { background: #5F5E5A; }
-  html { scrollbar-color: #D3D1C7 #F1EFE8; }
+  html { scrollbar-color: #8A8880 #F1EFE8; }
 
   input, textarea, select { caret-color: #D85A30; }
 }
 
-/* ── Tipografía utilitaria ── */
-.display {
+/* ── Tipografía utilitaria (clases heredadas, ahora en Anton) ── */
+.display, .hand {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em; /* monoespaciada: se aprieta para que el titular respire como texto */
-  line-height: 1.05;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.02;
 }
 
-/* Énfasis: la misma Iosevka Charon Mono de los titulares; lo que la distingue es el
-   color (tierra profunda / oro sobre oscuro) y la grieta dorada debajo. */
-.hand {
-  font-family: var(--font-hand);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-/* Manuscrita de marca (Bitcount Single): números y marcas de secuencia.
-   Es la letra "hecha a mano" del sistema: trazo trabajado pixel a pixel. */
+/* Cifras y marcas de secuencia. */
 .mark {
   font-family: var(--font-mark);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 1;
 }
 
 .tabular { font-variant-numeric: tabular-nums; }
 
-/* ── Botones ──
-   Primario = antracita sobre crema (o crema sobre antracita en oscuro).
-   Acento = tierra con texto antracita, solo ≥18px o bold. */
+/* ── Botones heredados: mismo trazo que ui/Button.astro ── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
   border-radius: 0;
   transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
   white-space: nowrap;
 }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-primary { background: var(--ink); color: var(--surface); }
-.btn-primary:hover { background: var(--color-tierra); color: #2C2C2A; }
-.btn-ghost { box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+.btn-primary { background: #D85A30; color: #141413; }
+.btn-primary:hover { background: var(--ink); color: var(--surface); }
+.btn-ghost { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--surface); }
 
 /* ── La grieta ──
@@ -211,7 +202,7 @@ html.js [data-reveal].is-revealed {
   transform: none;
 }
 
-/* Llegada por transición de vista: el contenido ya está, sin segunda entrada. */
+/* Mismo contenido en otro idioma: el contenido ya está, sin segunda entrada. */
 html.no-reveal [data-reveal] {
   opacity: 1;
   transform: none;
@@ -225,60 +216,136 @@ html.no-reveal [data-reveal] {
   html { scroll-behavior: auto; }
 }
 
-/* ── View Transitions (nativas, entre documentos) ──
-   Chrome/Edge/Safari las ejecutan solas; el resto navega sin animación.
-   La página entra con un fundido corto; la barra de navegación persiste y las
-   tarjetas de trabajo se transforman en la cabecera de su caso de estudio
-   (mismo view-transition-name en ambas páginas). */
-@view-transition {
-  navigation: auto;
-}
-
-.site-nav { view-transition-name: site-nav; }
-
-::view-transition-group(*) {
-  animation-duration: 0.7s;
-  animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
-}
-::view-transition-group(site-nav) { animation: none; }
-/* La barra puede cambiar de tema (oscura <-> clara) entre páginas: se funde en
-   normal, sin el plus-lighter por defecto que la hace parpadear en blanco. */
-::view-transition-old(site-nav),
-::view-transition-new(site-nav) {
-  mix-blend-mode: normal;
-  animation-duration: 0.35s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Aristas vivas: nada se redondea, tampoco durante la transición. */
-::view-transition-group(*) { border-radius: 0; }
-
-/* La tarjeta y la cabecera tienen proporciones distintas: la imagen se recorta
-   (cover) mientras se mueve en vez de estirarse. */
-::view-transition-old(*),
-::view-transition-new(*) {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-::view-transition-image-pair(*) { isolation: auto; }
-::view-transition-old(root),
-::view-transition-new(root) { object-fit: fill; }
-
-/* Fundido cruzado puro: sin desplazamiento, sin hueco en blanco entre páginas. */
-::view-transition-old(root) { animation: vt-out 0.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
-::view-transition-new(root) { animation: vt-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
-
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
-
 /* ── Select arrow (data-URI can't go in a Tailwind class) ── */
 .select-arrow {
   background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23B9B7AD' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Brutalismo urbano — sistema de identidad v0.1 (Figma FAIO, nodo 6:4)
+   La estructura queda a la vista: tipografía con peso, retícula visible,
+   color racionado. Radio 0, sin sombras difusas ni degradados.
+   Convive con la paleta kintsugi de arriba hasta que el sitio migre.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Primitivos */
+@theme {
+  --color-hormigon-900: #141413;  /* Hormigón negro */
+  --color-antracita-800: #2C2C2A; /* Antracita */
+  --color-grafito-600: #4A4A46;   /* Grafito */
+  --color-concreto-400: #8A8880;  /* Concreto */
+  --color-concreto-200: #C9C6BC;  /* Concreto claro */
+  --color-crema-100: #F1EFE8;     /* Crema roto */
+  --color-tierra-500: #D85A30;    /* Tierra quemada — único acento por vista */
+  --color-tierra-700: #A8401D;    /* Tierra profunda */
+  --color-oro-500: #EF9F27;       /* Fractura dorada — solo línea de 2–4 px, ≤1 % */
+
+  --font-headline: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-text: 'Archivo Variable', 'Archivo', 'Helvetica Neue', sans-serif;
+  --font-label: 'JetBrains Mono', ui-monospace, monospace;
+  --font-marker: 'Permanent Marker', 'Comic Sans MS', cursive;
+}
+
+/* Semánticos: los componentes solo leen estos. */
+@theme inline {
+  --color-bu-bg: var(--bu-bg-base);
+  --color-bu-bg-accent: var(--bu-bg-accent);
+  --color-bu-text: var(--bu-text-primary);
+  --color-bu-muted: var(--bu-text-muted);
+  --color-bu-accent: var(--bu-text-accent);
+  --color-bu-on-accent: var(--bu-text-on-accent);
+  --color-bu-strong: var(--bu-border-strong);
+  --color-bu-subtle: var(--bu-border-subtle);
+}
+
+/* Bordes y espaciado. La escala de espaciado es la de Tailwind (múltiplos de 4 px):
+   space/1 = p-1 (4) · 2 (8) · 3 (12) · 4 (16) · 6 (24) · 8 (32) · 12 (48) · 16 (64) · 24 (96). */
+:root {
+  --border-thin: 1px;
+  --border-base: 2px;
+  --border-heavy: 4px;
+  --radius-none: 0;
+}
+
+/* Mismos tokens, dos superficies. En @layer base para que las utilidades
+   (p. ej. bg-hormigon-900) puedan cambiar el fondo de una sección. */
+@layer base {
+.bu-dark {
+  --bu-bg-base: #2C2C2A;
+  --bu-bg-accent: #D85A30;
+  --bu-text-primary: #F1EFE8;
+  --bu-text-muted: #8A8880;
+  --bu-text-accent: #D85A30;
+  --bu-text-on-accent: #141413;
+  --bu-border-strong: #F1EFE8;
+  --bu-border-subtle: #4A4A46;
+  background: var(--bu-bg-base);
+  color: var(--bu-text-primary);
+}
+.bu-light {
+  --bu-bg-base: #F1EFE8;
+  --bu-bg-accent: #D85A30;
+  --bu-text-primary: #2C2C2A;
+  --bu-text-muted: #4A4A46;
+  /* Tierra quemada sobre crema da 3.4:1: en texto pequeño se usa tierra profunda. */
+  --bu-text-accent: #A8401D;
+  --bu-text-on-accent: #141413;
+  --bu-border-strong: #2C2C2A;
+  --bu-border-subtle: #8A8880;
+  background: var(--bu-bg-base);
+  color: var(--bu-text-primary);
+}
+}
+
+/* Estilos de texto (nombres de Figma). Los display escalan con el viewport
+   y se detienen en el tamaño de Figma. En @layer components: una utilidad
+   puede ajustar el tamaño puntualmente. */
+@layer components {
+.t-display-xl, .t-display-l, .t-display-m, .t-display-s {
+  font-family: var(--font-headline);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.02;
+}
+.t-display-xl { font-size: clamp(3.5rem, 14vw, 12.5rem); letter-spacing: -0.01em; }
+.t-display-l  { font-size: clamp(3rem, 9vw, 8rem); letter-spacing: -0.005em; }
+.t-display-m  { font-size: clamp(2.5rem, 5.5vw, 4.5rem); }
+.t-display-s  { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.04; }
+
+.t-heading-m { font-family: var(--font-text); font-weight: 700; font-size: 1.5rem; line-height: 1.3; }
+.t-body-l    { font-family: var(--font-text); font-weight: 400; font-size: 1.25rem; line-height: 1.5; }
+.t-body-m    { font-family: var(--font-text); font-weight: 400; font-size: 1rem; line-height: 1.5; }
+
+.t-label, .t-label-s {
+  font-family: var(--font-label);
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.t-label   { font-size: 0.75rem; letter-spacing: 0.08em; }
+.t-label-s { font-size: 0.625rem; letter-spacing: 0.1em; }
+
+/* Marcador: una palabra por composición, rotada entre −4° y −8°. */
+.t-marker {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  color: var(--bu-text-accent);
+  display: inline-block;
+  rotate: -6deg;
+}
+}
+
+/* Cinta de servicios: loop horizontal. El contenido va duplicado y se desplaza
+   la mitad de su ancho, así el corte no se nota. */
+@keyframes bu-marquee { to { transform: translateX(-50%); } }
+.bu-marquee-track { animation: bu-marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bu-marquee-track { animation: none; }
+}
+
+/* Fractura: el único gesto que rompe la grilla. Línea dorada de 2–4 px. */
+.bu-fracture { height: 3px; background: #EF9F27; }

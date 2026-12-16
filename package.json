@@ -9,10 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource-variable/bitcount-single": "^5.3.0",
-    "@fontsource-variable/hanken-grotesk": "^5.3.0",
-    "@fontsource/iosevka-charon-mono": "^5.3.0",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/permanent-marker": "^5.3.1",
     "@tailwindcss/vite": "^4.2.1",
     "astro": "^5.10.1",
     "tailwindcss": "^4.2.1"

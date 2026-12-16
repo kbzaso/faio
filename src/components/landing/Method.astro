@@ -1,0 +1,19 @@
+---
+// 02 Método (Figma 10:149): filas numeradas (Paso 9:87).
+import Encabezado from '../ui/Encabezado.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n';
+const m = useTranslations(getLangFromUrl(Astro.url)).landing.method;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section id="method" aria-labelledby="method-title" class="bu-light px-6 py-16 lg:px-12 lg:py-24 flex flex-col gap-16">
+  <Encabezado id="method-title" index="(02)" label={m.label} meta={m.meta} title={m.title} />
+  <ol class="border-b-2 border-bu-strong">
+    {m.steps.map((step, i) => (
+      <li data-reveal class="border-t-2 border-bu-strong py-6 grid gap-x-8 gap-y-2 grid-cols-[auto_1fr] lg:grid-cols-[140px_440px_1fr] items-start">
+        <span class="t-display-m text-bu-accent">{pad(i + 1)}</span>
+        <h3 class="t-display-s self-center lg:self-start">{step.title}</h3>
+        <p class="t-body-l text-bu-muted col-span-2 lg:col-span-1">{step.desc}</p>
+      </li>
+    ))}
+  </ol>
+</section>

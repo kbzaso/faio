@@ -1,0 +1,10 @@
+---
+/** Etiqueta de metadato (Figma: Tag, 5:16): disciplina, año, índice, coordenada. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<span class:list={['t-label-s inline-flex items-start border border-bu-strong text-bu-text px-2 py-1 whitespace-nowrap', className]}>
+  <slot />
+</span>
