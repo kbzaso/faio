@@ -10,42 +10,49 @@ const t = useTranslations(lang);
 const h = t.landing.hero;
 const home = localizePath('/', lang);
 ---
+<!-- Entrada «estructura a la vista»: primero la retícula (líneas que se dibujan,
+     bloque de acento que se abre), después la tipografía sube desde su línea y
+     la foto entra en foco. Cada pieza lleva su retardo en --d (ms). -->
 <section class="bu-light pt-16 lg:pt-[88px] lg:h-[min(900px,100svh)] lg:min-h-[720px] flex">
   <div class="w-full grid lg:grid-cols-[39fr_61fr]">
     <!-- Bloque acento -->
-    <div class="bu-dark bg-bu-bg-accent text-bu-on-accent border-b-4 lg:border-b-0 lg:border-r-4 border-antracita-800 p-6 lg:p-12 flex flex-col gap-6 min-h-0">
+    <div class="bu-wipe bu-dark bg-bu-bg-accent text-bu-on-accent border-b-4 lg:border-b-0 lg:border-r-4 border-antracita-800 p-6 lg:p-12 flex flex-col gap-6 min-h-0" style="--d:120ms">
       <div class="t-label flex justify-between gap-4">
-        <p>{h.metaLeft}</p>
-        <p>{h.metaRight}</p>
+        <p class="bu-in" style="--d:750ms">{h.metaLeft}</p>
+        <p class="bu-in" style="--d:850ms">{h.metaRight}</p>
       </div>
-      <Foto label={h.photo} class="flex-1 min-h-[260px] !bg-antracita-800 !border-concreto-400" />
-      <p class="t-display-s">{h.quote}</p>
+      <div class="bu-focus flex-1 flex flex-col min-h-[260px]" style="--d:800ms">
+        <Foto label={h.photo} class="flex-1 !bg-antracita-800 !border-concreto-400" />
+      </div>
+      <p class="bu-rise t-display-s" style="--d:1100ms">{h.quote}</p>
     </div>
 
     <!-- Contenido -->
     <div class="p-6 lg:p-12 flex flex-col justify-between gap-10 min-w-0">
       <div class="flex items-center justify-between gap-4">
-        <p class="t-label text-bu-muted">{h.whatWeDo}</p>
-        <Tag>{h.location}</Tag>
+        <p class="bu-in t-label text-bu-muted" style="--d:300ms">{h.whatWeDo}</p>
+        <span class="bu-in" style="--d:400ms"><Tag>{h.location}</Tag></span>
       </div>
 
       <h1 class="sr-only">{t.meta.title}</h1>
-      <ul class="@container border-b-2 border-bu-strong">
-        {h.services.map((s) => (
-          <li class="flex items-center justify-between gap-4 border-t-2 border-bu-strong py-3">
-            <span class="t-display-l !text-[min(8rem,15.5cqi)] whitespace-nowrap">{s.name}</span>
+      <ul class="@container relative">
+        {h.services.map((s, i) => (
+          <li class="relative flex items-center justify-between gap-4 py-3">
+            <span aria-hidden="true" class="bu-draw absolute top-0 left-0 w-full h-0.5 bg-bu-strong" style={`--d:${350 + i * 120}ms`}></span>
+            <span class="bu-rise t-display-l !text-[min(8rem,15.5cqi)] whitespace-nowrap" style={`--d:${520 + i * 130}ms`}>{s.name}</span>
             <span class="t-label text-bu-muted text-right shrink-0 hidden sm:block">
-              {s.items.map((i) => <span class="block">{i}</span>)}
+              {s.items.map((item, j) => <span class="bu-in block" style={`--d:${820 + i * 130 + j * 60}ms`}>{item}</span>)}
             </span>
           </li>
         ))}
+        <span aria-hidden="true" class="bu-draw absolute bottom-0 left-0 w-full h-0.5 bg-bu-strong" style={`--d:${350 + h.services.length * 120}ms`}></span>
       </ul>
 
       <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
-        <p class="t-body-m max-w-[380px]">{h.body}</p>
+        <p class="bu-in t-body-m max-w-[380px]" style="--d:1100ms">{h.body}</p>
         <div class="flex flex-wrap gap-4">
-          <Button href={`${home}#work`}>{h.ctaPrimary}</Button>
-          <Button variant="secundario" href={`${home}#contact`}>{h.ctaSecondary}</Button>
+          <Button class="bu-in" style="--d:1250ms" href={`${home}#work`}>{h.ctaPrimary}</Button>
+          <Button class="bu-in" style="--d:1350ms" variant="secundario" href={`${home}#contact`}>{h.ctaSecondary}</Button>
         </div>
       </div>
     </div>

@@ -35,6 +35,24 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
     <meta charset="UTF-8" />
     <!-- Marks JS as available so scroll-reveal only hides content when it can show it again. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Hero entrance starts only once fonts are in and a frame has painted (capped
+         at 1.2s), so it is seen from its first frame instead of half finished. -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement, done = false;
+        function go() {
+          if (done) return; done = true;
+          requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('hero-go'); }); });
+        }
+        function ready() {
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+          else go();
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+        else ready();
+        setTimeout(go, 1200);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />

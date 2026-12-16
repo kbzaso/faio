@@ -216,6 +216,55 @@ html.no-reveal [data-reveal] {
   html { scroll-behavior: auto; }
 }
 
+/* ── Entrada del hero (Brutalismo urbano) ──
+   Estructura primero: la retícula se dibuja y el bloque de acento se abre;
+   después la tipografía sube desde su línea y lo demás entra en foco.
+   Sin rebote ni escala: cortes y desenfoque, como un encuadre que se ajusta.
+   fill-mode backwards: el estado inicial rige durante el retardo y, al
+   terminar, no queda ningún clip ni filtro aplicado (tildes y eñes intactas). */
+@keyframes bu-in {
+  from { opacity: 0; filter: blur(10px); transform: translateY(10px); }
+}
+@keyframes bu-rise {
+  from { opacity: 0; filter: blur(8px); transform: translateY(0.35em); clip-path: inset(100% -5% -20% -5%); }
+  60%  { filter: blur(0); }
+  /* Fin explícito (con margen para tildes): de un inset() a «none» no se
+     interpola, el clip saltaría de golpe a mitad de la animación. */
+  to   { clip-path: inset(-20% -5% -20% -5%); }
+}
+@keyframes bu-focus {
+  from { opacity: 0; filter: blur(18px) contrast(1.6); transform: scale(1.04); }
+}
+@keyframes bu-wipe {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.35; filter: blur(6px); }
+  70%  { opacity: 1; filter: blur(0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes bu-draw {
+  from { transform: scaleX(0); }
+}
+.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw {
+  animation-delay: var(--d, 0ms);
+  animation-fill-mode: backwards;
+  animation-timing-function: var(--ease-out);
+}
+.bu-in    { animation-name: bu-in;    animation-duration: 0.9s; }
+.bu-rise  { animation-name: bu-rise;  animation-duration: 1s; }
+.bu-focus { animation-name: bu-focus; animation-duration: 1.3s; }
+.bu-wipe  { animation-name: bu-wipe;  animation-duration: 1.4s; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+.bu-draw  { animation-name: bu-draw;  animation-duration: 0.9s; transform-origin: left center; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+
+/* En pausa hasta que las fuentes están listas y hubo un primer pintado
+   (Layout añade .hero-go). Si no, la entrada arranca mientras la página aún
+   carga y el bloque de acento aparece ya a medio abrir, de golpe. */
+html.js:not(.hero-go) :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation-play-state: paused; }
+
+/* Mismo contenido en otro idioma o movimiento reducido: sin segunda entrada. */
+html.no-reveal :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation: none; }
+}
+
 /* ── Select arrow (data-URI can't go in a Tailwind class) ── */
 .select-arrow {
   background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23B9B7AD' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
