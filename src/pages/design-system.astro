@@ -4,6 +4,8 @@
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/ui/Button.astro';
 import Tag from '../components/ui/Tag.astro';
+import TarjetaCaso from '../components/ui/TarjetaCaso.astro';
+import { works } from '../data/work';
 
 const principles = [
   ['Estructura a la vista', 'Bordes, índices y retícula son parte del diseño. Nada se esconde detrás de sombras, degradados o esquinas redondeadas.'],
@@ -154,9 +156,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="t-label-s text-bu-muted">radius/none — 0 px en todos los componentes.</p>
       </section>
 
-      <!-- 06 Reglas verificables -->
+      <!-- 06 Componentes -->
+      <section aria-labelledby="s-componentes" class="border-t border-bu-subtle pt-6 flex flex-col gap-8">
+        <h2 id="s-componentes" class="t-label flex gap-4"><span class="text-bu-accent">06</span><span>Componentes</span></h2>
+        <div class="flex flex-col gap-4">
+          <p class="t-label-s text-bu-muted">Tarjeta caso — foto 3:2, línea de 2 px, índice + sector, Display/M, servicios. Enlaza al caso.</p>
+          <div class="grid md:grid-cols-2 gap-6">
+            <TarjetaCaso href={`/work/${works[0].slug}`} index="01" sector={works[0].tag.es} title={works[0].title} services={works[0].type.es} image={works[0].image} />
+            <TarjetaCaso href="#s-componentes" index="02" sector="Sector" title="Nombre del caso" services="Identidad / Sistema" imageLabel="Imagen del caso" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Reglas verificables -->
       <section aria-labelledby="s-reglas" class="border-t border-bu-subtle pt-6 flex flex-col gap-8">
-        <h2 id="s-reglas" class="t-label flex gap-4"><span class="text-bu-accent">06</span><span>Reglas verificables</span></h2>
+        <h2 id="s-reglas" class="t-label flex gap-4"><span class="text-bu-accent">07</span><span>Reglas verificables</span></h2>
         <ol class="flex flex-col gap-8">
           {rules.map((rule, i) => (
             <li class="flex gap-6 items-start">

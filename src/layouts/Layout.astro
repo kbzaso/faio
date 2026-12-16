@@ -43,7 +43,12 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
         var root = document.documentElement, done = false;
         function go() {
           if (done) return; done = true;
-          requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('hero-go'); }); });
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            root.classList.add('hero-go');
+            // Language switch: the veil (paused until now) lifts from here; drop it
+            // once gone, since an invisible backdrop-filter still costs on scroll.
+            if (root.classList.contains('lang-in')) setTimeout(function () { root.classList.remove('lang-in'); }, 900);
+          }); });
         }
         function ready() {
           if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
@@ -74,25 +79,51 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
     <script is:inline>
       (function () {
         var KEY = 'faio:keep-scroll';
+        var root = document.documentElement;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         document.addEventListener('click', function (ev) {
           var el = ev.target && ev.target.closest ? ev.target.closest('[data-set-lang]') : null;
           if (!el) return;
+          if (el.getAttribute('aria-current') === 'true') { ev.preventDefault(); return; }
           try {
             var h = document.documentElement.scrollHeight - window.innerHeight;
-            sessionStorage.setItem(KEY, JSON.stringify({ r: h > 0 ? window.scrollY / h : 0 }));
+            var bar = document.querySelector('[data-nav]');
+            sessionStorage.setItem(KEY, JSON.stringify({
+              r: h > 0 ? window.scrollY / h : 0,
+              n: bar && bar.classList.contains('bu-dark') ? 'dark' : 'light',
+            }));
           } catch (e) {}
+          // Language change: the content blurs out, then the other locale loads
+          // and blurs back in (html.lang-in below). New tab / modified clicks and
+          // reduced motion navigate as usual.
+          if (reduce || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          root.classList.add('lang-out');
+          var href = el.href;
+          setTimeout(function () { window.location.href = href; }, 300);
+        });
+        // Back/forward cache: a page left mid-fade comes back visible.
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted) root.classList.remove('lang-out');
         });
         // Read once, up front. The page is still being parsed when this runs, so
         // the position is applied again at every point where the layout grows
         // (parsed, loaded, fonts ready) until the visitor scrolls on their own.
         var ratio = null;
+        var navMode = null;
         try {
           var raw = sessionStorage.getItem(KEY);
           sessionStorage.removeItem(KEY);
-          if (raw) ratio = JSON.parse(raw).r;
+          if (raw) { var saved = JSON.parse(raw); ratio = saved.r; navMode = saved.n || null; }
         } catch (e) {}
+        // The bar keeps the mode it had on the page we came from until the scroll
+        // position is restored; otherwise it would paint for the top of the page
+        // (light hero) and then flip. CSS reads data-nav-hold before first paint.
+        if (navMode) root.setAttribute('data-nav-hold', navMode);
         // Same page in another language: nothing should animate in a second time.
         if (ratio !== null) document.documentElement.classList.add('no-reveal');
+        // ...it blurs in instead, as one piece.
+        if (ratio !== null && !reduce) root.classList.add('lang-in');
         if (ratio === null) return;
 
         var released = false;
@@ -103,7 +134,13 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
           window.scrollTo({ top: Math.round(ratio * h), left: 0, behavior: 'instant' });
           if (window.__faioNavSync) window.__faioNavSync();
         }
-        function release() { released = true; }
+        function release() {
+          if (released) return;
+          released = true;
+          // Position settled: hand the bar back to the live check (it eases if it changes).
+          root.removeAttribute('data-nav-hold');
+          if (window.__faioNavSync) window.__faioNavSync();
+        }
         ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
           window.addEventListener(t, release, { once: true, passive: true });
         });
@@ -131,6 +168,12 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
         var ticking = false;
         function update() {
           ticking = false;
+          var held = document.documentElement.getAttribute('data-nav-hold');
+          if (held) {
+            nav.classList.toggle('bu-dark', held === 'dark');
+            nav.classList.toggle('bu-light', held !== 'dark');
+            return;
+          }
           var y = nav.getBoundingClientRect().height / 2;
           var under = document.elementsFromPoint(window.innerWidth / 2, y)
             .find(function (el) { return !nav.contains(el); });

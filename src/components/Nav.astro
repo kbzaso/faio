@@ -24,9 +24,9 @@ const isCurrent = (match: string) =>
 <header data-nav class="site-nav bu-light fixed top-0 left-0 right-0 z-50 h-16 lg:h-[88px] px-6 lg:px-12 flex items-center justify-between border-b border-bu-subtle">
   <a href={home} class="flex items-center gap-4" aria-label="FAIO">
     <span class="t-display-s !text-[2rem] lg:!text-[2.5rem]">FAIO</span>
-    <span class="t-label-s text-bu-muted hidden sm:block">{t.landing.brand.line1}<br />{t.landing.brand.line2}</span>
+    <span data-lang-fade class="t-label-s text-bu-muted hidden sm:block">{t.landing.brand.line1}<br />{t.landing.brand.line2}</span>
   </a>
-  <nav class="hidden lg:flex items-center gap-8 t-label" aria-label={t.nav.menu}>
+  <nav data-lang-fade class="hidden lg:flex items-center gap-8 t-label" aria-label={t.nav.menu}>
     {items.map((item) => (
       <a
         href={item.href}
@@ -37,7 +37,7 @@ const isCurrent = (match: string) =>
   </nav>
   <div class="hidden lg:flex items-center gap-6">
     <LanguageSwitcher />
-    <Button href={link('#contact')} data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog">{t.nav.cta}</Button>
+    <Button data-lang-fade href={link('#contact')} data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog">{t.nav.cta}</Button>
   </div>
   <!-- Mobile: language switcher and a menu button. The links and the CTA live
        in the panel below, so the bar never crowds on narrow screens. -->

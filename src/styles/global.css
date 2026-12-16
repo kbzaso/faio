@@ -264,13 +264,48 @@ html.js:not(.hero-go) :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { ani
 @keyframes bu-fade { from { opacity: 0; } }
 #contact-dialog::backdrop { animation: bu-fade 0.55s var(--ease-out) both; }
 
-/* Mismo contenido en otro idioma o movimiento reducido: sin segunda entrada. */
-html.no-reveal :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw),
-html.no-reveal #contact-dialog::backdrop { animation: none; }
+/* Mismo contenido en otro idioma o movimiento reducido: sin segunda entrada.
+   Solo para lo que ya está en la página al llegar (main); el modal de contacto
+   vive fuera de main y se anima en cada apertura, también tras cambiar idioma. */
+html.no-reveal main :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw),
   #contact-dialog::backdrop { animation: none; }
 }
+
+/* ── Cambio de idioma ──
+   Un velo fijo del tamaño de la pantalla desenfoca lo que hay detrás
+   (backdrop-filter) y solo se anima su opacidad: liviano para la GPU, a
+   diferencia de desenfocar la página entera. Sale (lang-out) antes de navegar;
+   al llegar (lang-in) cubre la página un instante, mientras se restaura el
+   scroll y cargan las fuentes, y luego se levanta. La barra queda por encima
+   (z-50); solo sus textos ([data-lang-fade]) hacen el fundido. */
+html.lang-out::after,
+html.lang-in::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: rgb(241 239 232 / 0.06);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+@keyframes lang-veil-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lang-veil-out { 0%, 30% { opacity: 1; } to { opacity: 0; } }
+html.lang-out::after { animation: lang-veil-in 0.3s ease-out both; }
+html.lang-in::after  { animation: lang-veil-out 0.75s cubic-bezier(0.33, 0, 0.2, 1) both; }
+/* El velo espera, cubriendo, hasta que la página está lista (fuentes cargadas y
+   un primer pintado: .hero-go); si no, empezaría a levantarse antes de verse. */
+html.lang-in:not(.hero-go)::after,
+html.lang-in:not(.hero-go) [data-lang-fade] { animation-play-state: paused; }
+/* Mientras la barra conserva el modo de la página anterior, sin transición. */
+html[data-nav-hold] .site-nav { transition: none; }
+
+@keyframes lang-text-out { to { opacity: 0; } }
+@keyframes lang-text-in  { 0%, 30% { opacity: 0; } to { opacity: 1; } }
+html.lang-out [data-lang-fade] { animation: lang-text-out 0.3s ease-out both; }
+html.lang-in [data-lang-fade]  { animation: lang-text-in 0.75s cubic-bezier(0.33, 0, 0.2, 1) both; }
 
 /* ── Select arrow (data-URI can't go in a Tailwind class) ── */
 .select-arrow {
@@ -328,7 +363,8 @@ html.no-reveal #contact-dialog::backdrop { animation: none; }
 /* Mismos tokens, dos superficies. En @layer base para que las utilidades
    (p. ej. bg-hormigon-900) puedan cambiar el fondo de una sección. */
 @layer base {
-.bu-dark {
+.bu-dark,
+html[data-nav-hold="dark"] .site-nav {
   --bu-bg-base: #2C2C2A;
   --bu-bg-accent: #D85A30;
   --bu-text-primary: #F1EFE8;
@@ -340,7 +376,8 @@ html.no-reveal #contact-dialog::backdrop { animation: none; }
   background: var(--bu-bg-base);
   color: var(--bu-text-primary);
 }
-.bu-light {
+.bu-light,
+html[data-nav-hold="light"] .site-nav {
   --bu-bg-base: #F1EFE8;
   --bu-bg-accent: #D85A30;
   --bu-text-primary: #2C2C2A;

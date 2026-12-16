@@ -1,0 +1,36 @@
+---
+/**
+ * Tarjeta caso (Figma 9:76): tarjeta para grillas de portafolio.
+ * Foto 3:2, línea superior de 2 px, índice + sector, nombre en Display/M y
+ * servicios en mono. Enlaza a la página de caso.
+ */
+import Foto from './Foto.astro';
+
+interface Props {
+  href: string;
+  index: string;
+  sector: string;
+  title: string;
+  services: string;
+  image?: string;
+  /** Rótulo del placeholder cuando no hay imagen. */
+  imageLabel?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { href, index, sector, title, services, image, imageLabel = title, loading, class: className } = Astro.props;
+---
+<!-- @container: el nombre (Display/M, 72 px en la tarjeta de Figma de 660 px)
+     escala con el ancho de la tarjeta, así cabe también en grillas de 3. -->
+<a href={href} class:list={['@container group flex flex-col gap-4', className]}>
+  <Foto src={image} label={imageLabel} loading={loading} class="aspect-[3/2] w-full" />
+  <div class="border-t-2 border-bu-strong pt-3 flex flex-col gap-3">
+    <div class="t-label flex justify-between gap-4">
+      <span class="text-bu-accent">{index}</span>
+      <span class="text-bu-muted text-right">{sector}</span>
+    </div>
+    <h3 class="t-display-m !text-[min(4.5rem,11cqi)] group-hover:text-bu-accent transition-colors">{title}</h3>
+    <p class="t-label">{services}</p>
+  </div>
+</a>

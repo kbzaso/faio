@@ -1,18 +1,28 @@
 ---
 /**
- * Foto (Figma 9:63). Con `src`, la imagen en blanco y negro de alto contraste.
+ * Foto (Figma 9:63). Con `src`, la imagen en blanco y negro de alto contraste
+ * (dentro de un `.group`, recupera el color al pasar el cursor).
  * Sin `src`, el placeholder del diseño: el rótulo describe qué foto va.
  */
 interface Props {
   label: string;
   src?: string;
   alt?: string;
+  loading?: 'eager' | 'lazy';
   class?: string;
 }
-const { label, src, alt = '', class: className } = Astro.props;
+const { label, src, alt = '', loading = 'lazy', class: className } = Astro.props;
 ---
 <div class:list={['relative overflow-hidden border border-bu-subtle bg-hormigon-900 flex items-center justify-center p-4', className]}>
   {src
-    ? <img src={src} alt={alt} loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125" />
+    ? <img
+        src={src}
+        alt={alt}
+        width="1600"
+        height="900"
+        loading={loading}
+        decoding="async"
+        class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 transition-[filter,scale] duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.03]"
+      />
     : <p class="t-label-s text-concreto-400 text-center whitespace-pre-line">{label.replace(' / ', '\n')}</p>}
 </div>
