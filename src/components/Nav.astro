@@ -37,7 +37,7 @@ const isCurrent = (match: string) =>
   </nav>
   <div class="hidden lg:flex items-center gap-6">
     <LanguageSwitcher />
-    <Button href={link('#contact')}>{t.nav.cta}</Button>
+    <Button href={link('#contact')} data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog">{t.nav.cta}</Button>
   </div>
   <!-- Mobile: language switcher and a menu button. The links and the CTA live
        in the panel below, so the bar never crowds on narrow screens. -->
@@ -77,7 +77,7 @@ const isCurrent = (match: string) =>
         >{item.label}</a>
       ))}
     </nav>
-    <Button href={link('#contact')} class="justify-center">{t.nav.cta}</Button>
+    <Button href={link('#contact')} data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog" class="justify-center">{t.nav.cta}</Button>
   </div>
 
   <script is:inline>

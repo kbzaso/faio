@@ -18,6 +18,8 @@ export type Work = {
   /** Fallback behind the image while it loads. */
   color: string;
   accent: string;
+  /** Year the work shipped — shown in the case ficha. */
+  year: string;
 };
 
 /** A `Work` flattened to a single locale, ready to render. */
@@ -46,6 +48,7 @@ export const works: Work[] = [
     image: "/work/5lc.webp", // TODO: replace studio placeholder with the real project cover
     color: "#231a10",
     accent: "#D85A30",
+    year: "2024", // TODO: confirm the real year
   },
   {
     slug: "ticket-validator",
@@ -65,6 +68,7 @@ export const works: Work[] = [
     image: "/work/ticket-validator.webp", // TODO: replace studio placeholder with the real project cover
     color: "#1f1009",
     accent: "#EF9F27",
+    year: "2024", // TODO: confirm the real year
   },
   {
     slug: "boveda-secreta",
@@ -84,6 +88,7 @@ export const works: Work[] = [
     image: "/work/boveda-secreta.webp", // TODO: replace studio placeholder with the real project cover
     color: "#1a1208",
     accent: "#D85A30",
+    year: "2024", // TODO: confirm the real year
   },
   {
     slug: "viviana-palominos",
@@ -103,6 +108,7 @@ export const works: Work[] = [
     image: "/work/viviana-palominos.webp", // TODO: replace studio placeholder with the real project cover
     color: "#231a10",
     accent: "#EF9F27",
+    year: "2024", // TODO: confirm the real year
   },
   {
     slug: "vge",
@@ -122,6 +128,7 @@ export const works: Work[] = [
     image: "/work/vge.webp", // TODO: replace studio placeholder with the real project cover
     color: "#1f1009",
     accent: "#D85A30",
+    year: "2024", // TODO: confirm the real year
   },
 ];
 

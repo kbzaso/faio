@@ -7,6 +7,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import { getLangFromUrl, useTranslations, switchLang, languages, type Lang } from '../i18n';
 import { localeRedirectScript } from '../i18n/detect';
+import Contact from '../components/Contact.astro';
 
 interface Props {
   title?: string;
@@ -118,6 +119,10 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
   </head>
   <body>
     <slot />
+    <!-- El modal de contacto vive en el layout: cualquier [data-open-contact]
+         (CTA de la nav, CTA de los casos, sección «Hablemos» de la landing)
+         lo abre desde cualquier página. -->
+    <Contact />
     <!-- Nav mode: the bar inherits the mode (dark/light) of the section under it. -->
     <script is:inline>
       (function () {

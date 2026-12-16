@@ -1,7 +1,15 @@
 ---
+// Caso — plantilla (Figma 11:209): capítulos que alternan modo oscuro y claro
+// hasta el cierre. La entrada reusa el sistema del hero: lo que se ve al
+// cargar entra coreografiado (bu-*, con su retardo en --d) y el resto de la
+// página se revela al hacer scroll (data-reveal).
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
-import { resolveWork, type Work } from '../data/work';
+import ContactCta from './landing/ContactCta.astro';
+import Encabezado from './ui/Encabezado.astro';
+import Tag from './ui/Tag.astro';
+import Foto from './ui/Foto.astro';
+import { resolveWork, works, type Work } from '../data/work';
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n';
 
 interface Props {
@@ -11,77 +19,174 @@ interface Props {
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const work = resolveWork(Astro.props.work, lang);
+const c = t.caseStudy;
+const ch = c.chapters;
+
+// The case that follows this one, wrapping at the end of the list.
+const at = works.findIndex((w) => w.slug === work.slug);
+const next = works[(at + 1) % works.length];
 
 const backHref = `${localizePath('/', lang)}#work`;
-const contactHref = `${localizePath('/', lang)}#contact`;
+const nextHref = localizePath(`/work/${next.slug}`, lang);
 
-// TODO: replace placeholder content with the real case study.
-const facts = [
-  { label: t.caseStudy.facts.client, value: work.title },
-  { label: t.caseStudy.facts.type, value: work.type },
-  { label: t.caseStudy.facts.sector, value: work.tag },
-  { label: t.caseStudy.facts.year, value: '2024' },
-  { label: t.caseStudy.facts.timeline, value: t.caseStudy.factValues.timeline },
-  { label: t.caseStudy.facts.role, value: t.caseStudy.factValues.role },
-];
+const ficha = [
+  [c.ficha.client, work.title],
+  [c.ficha.sector, work.tag],
+  [c.ficha.services, work.type],
+  [c.ficha.year, work.year],
+] as const;
 ---
 <Nav />
 
-<main class="px-6 md:px-12 pt-32 pb-28">
-  <div class="max-w-4xl mx-auto">
-    <a href={backHref} class="text-xs tracking-[0.3em] uppercase text-ink-2 hover:text-ink transition-colors">
-      {t.caseStudy.back}
-    </a>
-
-    <header class="mt-8 mb-16">
-      <p class="text-xs tracking-widest uppercase text-ink-2 mb-4">{work.tag}</p>
-      <h1 class="hand text-[clamp(2.25rem,8vw,5.5rem)] text-tierra-profunda">
-        {work.title}
-      </h1>
-      <p class="mt-5 max-w-2xl text-lg text-ink-2 leading-relaxed">{work.outcome}</p>
-    </header>
-
-    <!-- Cover: same image and transition name as the home card. -->
-    <div class="h-80 md:h-[28rem] overflow-hidden relative mb-20 bg-piedra">
-      <img
-        src={work.image}
-        alt={work.title}
-        width="1600"
-        height="900"
-        decoding="async"
-        class="absolute inset-0 w-full h-full object-cover"
-      />
+<main>
+  <!-- 00 Cabecera: vuelta + tag, título gigante, encargo y ficha. -->
+  <header class="bu-dark px-6 lg:px-12 pt-32 lg:pt-[152px] pb-16 flex flex-col gap-12">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <a href={backHref} class="bu-in t-label-s text-bu-muted hover:text-bu-text transition-colors" style="--d:300ms">
+        {c.back}
+      </a>
+      <span class="bu-in" style="--d:400ms"><Tag>{work.tag}</Tag></span>
     </div>
 
-    <!-- Fact sheet -->
-    <dl class="grid grid-cols-2 md:grid-cols-3 gap-8 mb-20 border-t border-line pt-10">
-      {facts.map((f) => (
-        <div>
-          <dt class="text-xs tracking-widest uppercase text-ink-2 mb-2">{f.label}</dt>
-          <dd class="mark tabular text-lg text-ink">{f.value}</dd>
+    <h1 class="bu-rise t-display-xl" style="--d:520ms">{work.title}</h1>
+    <p class="bu-in t-body-l max-w-[720px]" style="--d:700ms">{work.outcome}</p>
+
+    <dl class="bu-in grid grid-cols-2 md:grid-cols-4 gap-6" style="--d:820ms">
+      {ficha.map(([label, value]) => (
+        <div class="border-t-2 border-bu-strong pt-3 flex flex-col gap-2">
+          <dt class="t-label-s text-bu-muted">{label}</dt>
+          <dd class="t-heading-m">{value}</dd>
         </div>
       ))}
     </dl>
 
-    <!-- Narrative sections -->
-    <div class="space-y-16">
-      {t.caseStudy.sections.map((s) => (
-        <section>
-          <h2 class="display text-2xl md:text-3xl text-ink mb-4">{s.heading}</h2>
-          <p class="text-ink-2 leading-relaxed max-w-2xl">{s.body}</p>
-        </section>
-      ))}
+    <!-- Imagen principal: la pieza más representativa del trabajo. -->
+    <div class="bu-focus h-80 md:h-[40rem]" style="--d:950ms">
+      <Foto src={work.image} alt={work.title} label={work.title} class="h-full" />
     </div>
+  </header>
 
-    <!-- CTA -->
-    <div class="mt-24 border-t border-line pt-12">
-      <p class="display text-2xl text-ink mb-4">{t.caseStudy.ctaTitle}</p>
-      <a
-        href={contactHref}
-        class="btn btn-primary"
-      >{t.caseStudy.ctaButton}</a>
+  <!-- 01 Contexto -->
+  <section aria-labelledby="cs-contexto-title" class="bu-light px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-16">
+      <Encabezado id="cs-contexto-title" index="01" label={c.chapter} meta={ch.contexto.meta} title={ch.contexto.title} />
+      <div class="grid md:grid-cols-[520px_1fr] gap-12">
+        <p class="t-display-s">{ch.contexto.lead}</p>
+        <div class="flex flex-col gap-6">
+          <p class="t-body-l">{ch.contexto.body[0]}</p>
+          <p class="t-body-l text-bu-muted">{ch.contexto.body[1]}</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- 02 Estrategia -->
+  <section aria-labelledby="cs-estrategia-title" class="bu-dark px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-16">
+      <Encabezado id="cs-estrategia-title" index="02" label={c.chapter} meta={ch.estrategia.meta} title={ch.estrategia.title} />
+      <div class="grid md:grid-cols-3 gap-6">
+        {ch.estrategia.decisions.map((d) => (
+          <div class="border-2 border-bu-strong p-8 min-h-[300px] flex flex-col justify-between">
+            <p class="t-label text-bu-accent">{d.index}</p>
+            <div class="flex flex-col gap-3">
+              <p class="t-display-s">{d.title}</p>
+              <p class="t-body-m text-bu-muted">{d.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="t-heading-m">{ch.estrategia.tension}</p>
+    </div>
+  </section>
+
+  <!-- 03 Identidad -->
+  <section aria-labelledby="cs-identidad-title" class="bu-light px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-16">
+      <Encabezado id="cs-identidad-title" index="03" label={c.chapter} meta={ch.identidad.meta} title={ch.identidad.title} />
+      <div class="grid md:grid-cols-[1fr_27rem] gap-6">
+        <Foto label={ch.identidad.photos[0]} class="h-72 md:h-[560px]" />
+        <div class="flex flex-col gap-6">
+          <Foto label={ch.identidad.photos[1]} class="h-64 md:h-[268px]" />
+          <Foto label={ch.identidad.photos[2]} class="h-64 md:h-[268px]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Sistema -->
+  <section aria-labelledby="cs-sistema-title" class="bu-dark px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-16">
+      <Encabezado id="cs-sistema-title" index="04" label={c.chapter} meta={ch.sistema.meta} title={ch.sistema.title} />
+      <Foto label={ch.sistema.photo} class="h-72 md:h-[520px]" />
+      <div class="flex flex-col">
+        {ch.sistema.rules.map((r, i) => (
+          <div
+            class:list={[
+              'border-t-2 border-bu-strong py-6 flex flex-col md:flex-row md:items-start gap-6 md:gap-8',
+              i === ch.sistema.rules.length - 1 && 'border-b-2',
+            ]}
+          >
+            <p class="t-display-m text-bu-accent md:w-[140px] shrink-0">{r.index}</p>
+            <p class="t-display-s md:w-[440px] shrink-0">{r.title}</p>
+            <p class="t-body-l text-bu-muted flex-1">{r.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Aplicación -->
+  <section aria-labelledby="cs-aplicacion-title" class="bu-light px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-16">
+      <Encabezado id="cs-aplicacion-title" index="05" label={c.chapter} meta={ch.aplicacion.meta} title={ch.aplicacion.title} />
+      <div class="grid md:grid-cols-3 gap-6">
+        {ch.aplicacion.photos.map((p) => <Foto label={p} class="h-64 md:h-[420px]" />)}
+      </div>
+      <Foto label={ch.aplicacion.wide} class="h-64 md:h-[520px]" />
+    </div>
+  </section>
+
+  <!-- 06 Resultado: métricas y cita del cliente. -->
+  <section aria-labelledby="cs-resultado-title" class="bu-dark bg-hormigon-900 px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-16">
+      <Encabezado id="cs-resultado-title" index="06" label={c.chapter} meta={ch.resultado.meta} title={ch.resultado.title} />
+      <div class="grid md:grid-cols-3 gap-6">
+        {ch.resultado.metrics.map((m) => (
+          <div class="border-t-2 border-bu-strong pt-3 flex flex-col gap-2">
+            <p class="t-display-l">{m.value}</p>
+            <p class="t-label text-bu-muted">{m.label}</p>
+          </div>
+        ))}
+      </div>
+      <div class="flex flex-col gap-4">
+        <p class="t-display-s max-w-[960px]">{ch.resultado.quote}</p>
+        <p class="t-label text-bu-muted">{ch.resultado.author}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Siguiente caso: la fila entera es el enlace; el botón es su señuelo
+       visual (un solo destino, un solo enlace). -->
+  <section class="bu-light px-6 lg:px-12 py-16 lg:py-24">
+    <div data-reveal class="flex flex-col gap-6">
+      <p class="t-label text-bu-muted">{c.next.label}</p>
+      <a
+        href={nextHref}
+        class="group border-t-4 border-b-4 border-bu-strong py-6 flex flex-col md:flex-row md:items-center justify-between gap-6"
+      >
+        <p class="t-display-xl transition-colors group-hover:text-bu-accent">{next.title}</p>
+        <span
+          aria-hidden="true"
+          class="t-label inline-flex items-center gap-3 bg-bu-bg-accent text-bu-on-accent px-8 py-4 self-start md:self-auto"
+        >
+          {c.next.cta}
+          <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <ContactCta />
 </main>
 
 <Footer />

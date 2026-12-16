@@ -29,32 +29,36 @@ const inputClass =
 ---
 <!-- Formulario de contacto en un modal: lo abre cualquier [data-open-contact]
      (el botón de la sección «Hablemos»). <dialog> nativo: trampa de foco, Escape
-     y fondo inerte vienen del navegador. -->
+     y fondo inerte vienen del navegador. La entrada reusa el sistema del hero:
+     la caja se abre con bu-wipe y el contenido entra escalonado (--d). Al
+     cerrarse el dialog queda display:none, así que las animaciones se reinician
+     en cada apertura sin ningún JS extra. -->
 <dialog
   id="contact-dialog"
   aria-labelledby="contact-dialog-title"
-  class="on-dark m-auto p-0 w-[min(100%-2rem,68rem)] max-h-[calc(100svh-2rem)] overflow-y-auto border-2 border-crema-100 backdrop:bg-hormigon-900/85"
+  class="bu-wipe on-dark m-auto p-0 w-[min(100%-2rem,68rem)] max-h-[calc(100svh-2rem)] overflow-y-auto border-2 border-crema-100 backdrop:bg-hormigon-900/85"
+  style="--d:120ms"
 >
   <div class="t-label flex items-center justify-between gap-4 px-6 md:px-10 py-4 border-b border-line sticky top-0 bg-surface z-10">
-    <p class="text-ink-2">{t.landing.contact.meta}</p>
-    <button type="button" data-close-contact class="inline-flex items-center gap-2 hover:text-tierra transition-colors">
+    <p class="bu-in text-ink-2" style="--d:420ms">{t.landing.contact.meta}</p>
+    <button type="button" data-close-contact class="bu-in inline-flex items-center gap-2 hover:text-tierra transition-colors" style="--d:500ms">
       {t.landing.contact.close} <span aria-hidden="true" class="text-base leading-none">✕</span>
     </button>
   </div>
   <div class="grid md:grid-cols-[1fr_1.2fr] gap-10 md:gap-14 p-6 md:p-10 items-start">
     <!-- Left -->
     <div>
-      <h2 id="contact-dialog-title" class="display text-[clamp(2rem,4vw,3.5rem)] mb-6">
+      <h2 id="contact-dialog-title" class="bu-rise display text-[clamp(2rem,4vw,3.5rem)] mb-6" style="--d:580ms">
         {t.contact.titleLine1}<br />
         <span class="hand text-link">{t.contact.titleHighlight}</span>
       </h2>
-      <p class="text-ink-2 text-lg leading-relaxed max-w-md mb-8">
+      <p class="bu-in text-ink-2 text-lg leading-relaxed max-w-md mb-8" style="--d:760ms">
         {t.contact.body}
       </p>
 
       <div class="space-y-4 text-sm">
-        {t.contact.bullets.map((b) => (
-          <div class="flex items-center gap-3 text-ink-2">
+        {t.contact.bullets.map((b, i) => (
+          <div class="bu-in flex items-center gap-3 text-ink-2" style={`--d:${840 + i * 90}ms`}>
             <div class="w-3 h-px bg-tierra"></div>
             <span>{b.pre}{b.strong && <span class="text-ink font-semibold">{b.strong}</span>}{b.post}</span>
           </div>
@@ -65,7 +69,8 @@ const inputClass =
     <!-- Right: Form -->
     <form
       id="contact-form"
-      class="bg-surface-raised/40 p-6 md:p-8 border border-line"
+      class="bu-in bg-surface-raised/40 p-6 md:p-8 border border-line"
+      style="--d:660ms"
       novalidate
     >
       <!-- Web3Forms metadata. Never shown, never edited by the visitor. -->

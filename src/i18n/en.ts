@@ -238,36 +238,75 @@ export const en = {
     rights: "All rights reserved.",
   },
 
+  // Case — template (Figma 11:209). Chapter copy is the template's own
+  // placeholder until each case has its real content.
   caseStudy: {
     back: "← Back to work",
-    facts: {
+    chapter: "Chapter",
+    ficha: {
       client: "Client",
-      type: "Type",
       sector: "Sector",
+      services: "Services",
       year: "Year",
-      timeline: "Timeline",
-      role: "Role",
     },
-    factValues: {
-      timeline: "Placeholder — 6 weeks",
-      role: "Placeholder — Strategy, design & build",
+    chapters: {
+      contexto: {
+        meta: "The starting point",
+        title: "Context",
+        lead: "The problem, in one sentence the client would recognise as their own.",
+        body: [
+          "What was wrong with the brand before the project: symptoms, causes and what was at stake.",
+          "Close with the diagnosis: the real problem the system comes to solve, which is not always the one the client asked for.",
+        ],
+      },
+      estrategia: {
+        meta: "The decisions",
+        title: "Strategy",
+        decisions: [
+          { index: "D.01", title: "Purpose", desc: "Why the brand exists, in one line." },
+          { index: "D.02", title: "Positioning", desc: "The place it holds against its alternatives." },
+          { index: "D.03", title: "Attributes", desc: "Three or four traits, ordered by hierarchy." },
+        ],
+        tension:
+          "The project's central tension and how it was resolved: what each element of the system carries.",
+      },
+      identidad: {
+        meta: "What you see",
+        title: "Identity",
+        photos: ["Logo — main version", "Color palette", "Typography"],
+      },
+      sistema: {
+        meta: "What holds it up",
+        title: "System",
+        photo: "Grid, components and brand markers",
+        rules: [
+          { index: "R1", title: "Verifiable rule", desc: "A manual rule answerable with yes or no." },
+          { index: "R2", title: "Verifiable rule", desc: "What element makes the brand recognisable without the logo." },
+          { index: "R3", title: "Verifiable rule", desc: "An incorrect use, shown with the same hierarchy as the correct one." },
+        ],
+      },
+      aplicacion: {
+        meta: "Where it lives",
+        title: "Application",
+        photos: ["Website", "Social media", "Print / space"],
+        wide: "Audiovisual piece — frame",
+      },
+      resultado: {
+        meta: "What changed",
+        title: "Result",
+        metrics: [
+          { value: "00", label: "Metric to confirm" },
+          { value: "00", label: "Metric to confirm" },
+          { value: "00", label: "Metric to confirm" },
+        ],
+        quote: "“Client quote: what the brand can do today that it couldn't before.”",
+        author: "Name, role — Company",
+      },
     },
-    sections: [
-      {
-        heading: "The challenge",
-        body: "Placeholder copy. Describe the business problem the client came to us with, the constraints, and what was at stake if it went unsolved.",
-      },
-      {
-        heading: "The approach",
-        body: "Placeholder copy. Walk through the strategy we set, the decisions that shaped the work, and how we moved from problem to direction.",
-      },
-      {
-        heading: "The outcome",
-        body: "Placeholder copy. Show the results with concrete metrics — revenue, cost, time saved, conversion — and what changed for the client after launch.",
-      },
-    ],
-    ctaTitle: "Have a problem worth solving?",
-    ctaButton: "Start a project",
+    next: {
+      label: "Next case",
+      cta: "See case",
+    },
   },
   // Landing — Brutalismo urbano (Figma "Landing — FAIO", node 10:67).
   landing: {

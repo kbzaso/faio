@@ -259,10 +259,17 @@ html.no-reveal [data-reveal] {
    carga y el bloque de acento aparece ya a medio abrir, de golpe. */
 html.js:not(.hero-go) :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation-play-state: paused; }
 
+/* Telón del modal de contacto: se funde mientras la caja se abre con bu-wipe.
+   Mismo gesto de entrada del hero, a escala de modal. */
+@keyframes bu-fade { from { opacity: 0; } }
+#contact-dialog::backdrop { animation: bu-fade 0.55s var(--ease-out) both; }
+
 /* Mismo contenido en otro idioma o movimiento reducido: sin segunda entrada. */
-html.no-reveal :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation: none; }
+html.no-reveal :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw),
+html.no-reveal #contact-dialog::backdrop { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw) { animation: none; }
+  :is(.bu-in, .bu-rise, .bu-focus, .bu-wipe, .bu-draw),
+  #contact-dialog::backdrop { animation: none; }
 }
 
 /* ── Select arrow (data-URI can't go in a Tailwind class) ── */

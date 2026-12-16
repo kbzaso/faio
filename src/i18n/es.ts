@@ -245,36 +245,74 @@ export const es: Dictionary = {
     rights: "Todos los derechos reservados.",
   },
 
+  // Caso — plantilla (Figma 11:209). Los textos de los capítulos son el
+  // placeholder de la plantilla hasta que cada caso tenga su contenido real.
   caseStudy: {
     back: "← Volver al trabajo",
-    facts: {
+    chapter: "Capítulo",
+    ficha: {
       client: "Cliente",
-      type: "Tipo",
       sector: "Sector",
+      services: "Servicios",
       year: "Año",
-      timeline: "Plazo",
-      role: "Rol",
     },
-    factValues: {
-      timeline: "Placeholder — 6 semanas",
-      role: "Placeholder — Estrategia, diseño y desarrollo",
+    chapters: {
+      contexto: {
+        meta: "El punto de partida",
+        title: "Contexto",
+        lead: "El problema, en una frase que el cliente reconocería como suya.",
+        body: [
+          "Qué pasaba con la marca antes del proyecto: síntomas, causas y lo que estaba en juego.",
+          "Cierra con el diagnóstico: el problema real que el sistema viene a resolver, que no siempre es el que el cliente pidió.",
+        ],
+      },
+      estrategia: {
+        meta: "Las decisiones",
+        title: "Estrategia",
+        decisions: [
+          { index: "D.01", title: "Propósito", desc: "Para qué existe la marca, en una línea." },
+          { index: "D.02", title: "Posicionamiento", desc: "Qué lugar ocupa frente a sus alternativas." },
+          { index: "D.03", title: "Atributos", desc: "Tres o cuatro rasgos, ordenados por jerarquía." },
+        ],
+        tension: "La tensión central del proyecto y cómo se resolvió: qué carga cada elemento del sistema.",
+      },
+      identidad: {
+        meta: "Lo que se ve",
+        title: "Identidad",
+        photos: ["Logotipo — versión principal", "Paleta de color", "Tipografía"],
+      },
+      sistema: {
+        meta: "Lo que lo sostiene",
+        title: "Sistema",
+        photo: "Retícula, componentes y marcadores de marca",
+        rules: [
+          { index: "R1", title: "Regla verificable", desc: "Una regla del manual que se responde con sí o no." },
+          { index: "R2", title: "Regla verificable", desc: "Qué elemento hace reconocible la marca sin el logo." },
+          { index: "R3", title: "Regla verificable", desc: "Un uso incorrecto, mostrado con la misma jerarquía que el correcto." },
+        ],
+      },
+      aplicacion: {
+        meta: "Donde vive",
+        title: "Aplicación",
+        photos: ["Sitio web", "Redes sociales", "Impresos / espacio"],
+        wide: "Pieza audiovisual — fotograma",
+      },
+      resultado: {
+        meta: "Lo que cambió",
+        title: "Resultado",
+        metrics: [
+          { value: "00", label: "Métrica por confirmar" },
+          { value: "00", label: "Métrica por confirmar" },
+          { value: "00", label: "Métrica por confirmar" },
+        ],
+        quote: "«Cita del cliente: qué puede hacer hoy la marca que antes no podía.»",
+        author: "Nombre, cargo — Empresa",
+      },
     },
-    sections: [
-      {
-        heading: "El desafío",
-        body: "Texto de ejemplo. Describe el problema de negocio con el que llegó el cliente, las restricciones y qué estaba en juego si no se resolvía.",
-      },
-      {
-        heading: "El enfoque",
-        body: "Texto de ejemplo. Recorre la estrategia que definimos, las decisiones que dieron forma al trabajo y cómo pasamos del problema a la dirección.",
-      },
-      {
-        heading: "El resultado",
-        body: "Texto de ejemplo. Muestra los resultados con métricas concretas — ingresos, costos, tiempo ahorrado, conversión — y qué cambió para el cliente después del lanzamiento.",
-      },
-    ],
-    ctaTitle: "¿Tienes un problema que valga la pena resolver?",
-    ctaButton: "Comenzar un proyecto",
+    next: {
+      label: "Siguiente caso",
+      cta: "Ver caso",
+    },
   },
   landing: {
     brand: { line1: "Estudio creativo", line2: "Santiago, CL" },
