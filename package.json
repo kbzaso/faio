@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

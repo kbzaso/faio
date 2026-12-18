@@ -18,8 +18,8 @@ static files.
 [Environment](#environment) · [Project structure](#project-structure) ·
 [i18n](#internationalisation) · [Content](#content) ·
 [Contact form](#contact-form) · [Analytics](#analytics) ·
-[Parked sections](#parked-sections) · [Deploying](#deploying) ·
-[Known gaps](#known-gaps)
+[Parked sections](#parked-sections) · [Releasing](#releasing) ·
+[Deploying](#deploying) · [Known gaps](#known-gaps)
 
 ---
 
@@ -36,6 +36,7 @@ pnpm dev                 # http://localhost:4321
 | `pnpm dev`     | Dev server at `localhost:4321`                |
 | `pnpm build`   | Static build to `./dist/`                     |
 | `pnpm preview` | Serve `./dist/` locally                       |
+| `pnpm release` | Cut a version from CHANGELOG.md ([Releasing](#releasing)) |
 | `pnpm astro …` | Astro CLI (`add`, `sync`, …)                  |
 
 > `pnpm astro check` needs `@astrojs/check` + `typescript` installed first —
@@ -156,6 +157,7 @@ its `/work/<slug>` page:
   outcome: { en: "…", es: "…" },
   color: "#231a10",                // page background
   accent: "#D85A30",               // per-project accent
+  year: "2024",                    // shipped year — placeholder
 }
 ```
 
@@ -244,6 +246,26 @@ it is a single line, and its import is still live.
 
 ---
 
+## Releasing
+
+`CHANGELOG.md` is the source of truth: changes pile up under
+`## [Unreleased]`, and `pnpm release` cuts them into a version.
+
+```sh
+pnpm release minor        # patch | minor | major
+pnpm release --dry-run    # print the plan, change nothing
+```
+
+It bumps `"version"` in `package.json`, turns `[Unreleased]` into a dated
+`## [x.y.z] - <today>` entry, and leaves a fresh empty `[Unreleased]` above
+it. If the changelog's top heading already names a version (`## [0.2.0]`),
+that one is used and no bump is needed. An empty `[Unreleased]`, a version
+not newer than the current one, or a missing bump are all refused with a
+message. Nothing is committed or tagged — `git commit` and `git tag vX.Y.Z`
+stay manual.
+
+---
+
 ## Deploying
 
 `pnpm build` emits plain static files to `dist/`; any static host works. Set
@@ -256,8 +278,8 @@ it is a single line, and its import is still live.
 - `site` is not set in `astro.config.mjs`, so `hreflang` tags are relative
   rather than absolute URLs. Set it before launch.
 - Case-study page bodies (`src/components/CaseStudy.astro` + the `caseStudy`
-  dictionary keys) are placeholder copy, and the `year`/`timeline`/`role` facts
-  are hardcoded.
+  dictionary keys) are placeholder copy, and the `year` in `src/data/work.ts`
+  is a placeholder.
 - The `outcome` lines in `src/data/work.ts` are drafts written from each brief —
   they need real metrics before publishing.
 - `package.json` has an empty `name`.

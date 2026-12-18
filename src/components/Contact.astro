@@ -36,7 +36,8 @@ const inputClass =
 <dialog
   id="contact-dialog"
   aria-labelledby="contact-dialog-title"
-  class="bu-wipe on-dark m-auto p-0 w-[min(100%-2rem,68rem)] max-h-[calc(100svh-2rem)] overflow-y-auto border-2 border-crema-100 backdrop:bg-hormigon-900/85"
+  tabindex="-1"
+  class="bu-wipe on-dark outline-none m-0 p-0 w-full max-w-none h-dvh max-h-none overflow-y-auto overscroll-contain md:m-auto md:w-[min(100%-2rem,68rem)] md:h-auto md:max-h-[calc(100svh-2rem)] md:border-2 md:border-crema-100 backdrop:bg-hormigon-900/85"
   style="--d:120ms"
 >
   <div class="t-label flex items-center justify-between gap-4 px-6 md:px-10 py-4 border-b border-line sticky top-0 bg-surface z-10">
@@ -87,7 +88,7 @@ const inputClass =
       </label>
 
       <div class="space-y-5" data-body>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid sm:grid-cols-2 gap-5 sm:gap-4">
           <div class="flex flex-col gap-2">
             <label class="text-sm font-medium text-ink" for="name">{f.name}</label>
             <input
@@ -196,13 +197,23 @@ const inputClass =
 
 <script define:vars={{ strings: { errors: f.errors, submit: f.submit, submitting: f.submitting } }}>
   const dialog = document.getElementById('contact-dialog');
+  // On touch screens focusing a field pops the keyboard over the form, so only
+  // move focus into the inputs when there is a mouse/trackpad.
+  const finePointer = window.matchMedia('(pointer: fine)');
   if (dialog) {
     const open = () => {
       if (dialog.open) return;
+      // showModal() focuses the first focusable control by itself, and Safari
+      // skips buttons, so it lands on the name input and opens the keyboard.
+      // Keep the form inert while it runs so the browser can't pick a field.
+      const formEl = dialog.querySelector('form');
+      formEl.inert = true;
       dialog.showModal();
+      formEl.inert = false;
       document.documentElement.style.overflow = 'hidden';
       const first = dialog.querySelector('#name');
-      if (first && !first.closest('[hidden]')) first.focus();
+      if (finePointer.matches && first && !first.closest('[hidden]')) first.focus();
+      else dialog.focus();
     };
     document.addEventListener('click', (event) => {
       const trigger = event.target.closest('[data-open-contact]');
@@ -324,7 +335,7 @@ const inputClass =
     form.querySelector('[data-reset]').addEventListener('click', () => {
       success.hidden = true;
       body.hidden = false;
-      form.elements.name.focus();
+      if (finePointer.matches) form.elements.name.focus();
     });
   }
 </script>
