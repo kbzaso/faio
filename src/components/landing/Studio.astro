@@ -3,12 +3,14 @@
 import Encabezado from '../ui/Encabezado.astro';
 import Foto from '../ui/Foto.astro';
 import Button from '../ui/Button.astro';
-import { works } from '../../data/work';
+import { clients } from '../../data/clients';
 import { getLangFromUrl, useTranslations, localizePath } from '../../i18n';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const s = t.landing.studio;
 const quote = t.testimonials.items[0];
+// Testimonio oculto por ahora; volver a `true` para mostrarlo.
+const showQuote = false;
 ---
 <section id="studio" aria-labelledby="studio-title" class="bu-dark px-6 py-16 lg:px-12 lg:py-24 flex flex-col gap-16">
   <Encabezado id="studio-title" index="(05)" label={s.label} meta={s.meta} title={s.title} />
@@ -26,17 +28,19 @@ const quote = t.testimonials.items[0];
 
   <div class="flex flex-col gap-4">
     <p class="t-label text-bu-muted">{s.clients}</p>
-    <ul class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-      {works.map((w) => (
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      {clients.map((c) => (
         <li class="border border-bu-subtle h-[160px] flex items-center justify-center p-4">
-          <span class="t-display-s text-center">{w.title}</span>
+          <img src={c.logo} alt={c.name} loading="lazy" class:list={['h-14 w-auto max-w-[70%] object-contain', c.invert && 'invert hue-rotate-180']} />
         </li>
       ))}
     </ul>
   </div>
 
-  <figure class="border-t border-bu-subtle pt-8 flex flex-col gap-4">
-    <blockquote class="t-display-s max-w-[960px]">«{quote.quote}»</blockquote>
-    <figcaption class="t-label text-bu-muted">{quote.author}, {quote.role}</figcaption>
-  </figure>
+  {showQuote && (
+    <figure class="border-t border-bu-subtle pt-8 flex flex-col gap-4">
+      <blockquote class="t-display-s max-w-[960px]">«{quote.quote}»</blockquote>
+      <figcaption class="t-label text-bu-muted">{quote.author}, {quote.role}</figcaption>
+    </figure>
+  )}
 </section>

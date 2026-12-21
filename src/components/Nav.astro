@@ -11,9 +11,9 @@ const t = useTranslations(lang);
 const home = localizePath('/', lang);
 const link = (hash: string) => `${home}${hash}`;
 
-// Figma (Nav 5:20): Trabajo, Método, Estudio, Contacto.
+// Figma (Nav 5:20): Trabajo, Método, Estudio, Contacto. Trabajo queda fuera
+// mientras los casos están en desarrollo.
 const items = [
-  { href: link('#work'), label: t.nav.work, match: '' },
   { href: localizePath('/process', lang), label: t.nav.process, match: localizePath('/process', lang) },
   { href: localizePath('/about', lang), label: t.nav.about, match: localizePath('/about', lang) },
   { href: link('#contact'), label: t.nav.contact, match: '' },
