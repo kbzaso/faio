@@ -6,6 +6,8 @@ see [Releasing](README.md#releasing).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - Case-study pages rebuilt from the Figma "Caso — Plantilla" template
