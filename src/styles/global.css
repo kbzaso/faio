@@ -57,7 +57,7 @@
   color: var(--ink);
 }
 
-/* Barra de navegación: hereda el modo de la sección que tiene debajo
+/* Barra de navegación: toma el modo contrario de la sección que tiene debajo
    (Layout alterna .bu-light / .bu-dark al hacer scroll). */
 .site-nav {
   transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);

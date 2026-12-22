@@ -1,5 +1,9 @@
 ---
 // Pie de página común a landing y casos (Figma Footer 9:112).
+// Con scroll: las capas suben a distinto ritmo (parallax), la fractura se dibuja
+// y la marca FAIO emerge letra a letra desde el borde inferior. El progreso
+// sigue al scroll y se revierte al subir. Sin JS o con movimiento reducido,
+// todo se ve en su estado final.
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n';
 
 const lang = getLangFromUrl(Astro.url);
@@ -23,9 +27,9 @@ const social: { label: string; href?: string }[] = [
   { label: 'Behance' },
 ];
 ---
-<footer class="bu-dark bg-hormigon-900 px-6 py-16 lg:px-12 flex flex-col gap-16">
-  <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
-    <p class="t-display-l" aria-label="FAIO">FAIO</p>
+<footer data-footer class="bu-dark bg-hormigon-900 relative overflow-hidden px-6 pt-16 lg:px-12 flex flex-col gap-16">
+  <div data-depth="40" class="footer-layer flex flex-col lg:flex-row lg:items-start lg:justify-between gap-12">
+    <p class="t-display-s max-w-[12ch]">{f.tagline}</p>
     <div class="grid grid-cols-2 sm:flex gap-x-16 gap-y-10">
       <div class="flex flex-col gap-3">
         <p class="t-label-s text-bu-muted">{f.nav}</p>
@@ -48,8 +52,109 @@ const social: { label: string; href?: string }[] = [
       </div>
     </div>
   </div>
-  <div class="t-label-s text-bu-muted border-t border-bu-subtle pt-4 flex flex-col sm:flex-row justify-between gap-2">
-    <p>© {new Date().getFullYear()} {f.studio}</p>
-    <p>{f.tagline}</p>
+  <div data-depth="80" class="footer-layer flex flex-col gap-4">
+    <div class="bu-fracture footer-fracture" aria-hidden="true"></div>
+    <p class="t-label-s text-bu-muted">© {new Date().getFullYear()} {f.studio}</p>
   </div>
+  <!-- Marca a todo el ancho, apoyada en el borde inferior: el overflow del footer
+       la recorta, así cada letra sube desde fuera del cuadro. -->
+  <p class="footer-mark" aria-label="FAIO">
+    {[...'FAIO'].map((ch, i) => <span aria-hidden="true" style={`--i:${i}`}>{ch}</span>)}
+  </p>
 </footer>
+
+<script>
+  const footer = document.querySelector<HTMLElement>('[data-footer]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (footer && !reduce) {
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    footer.classList.add('is-parallax');
+
+    // Same soft lag as Philosophy: what is drawn eases toward the scroll target.
+    const FOLLOW = 0.06;
+    let now = 0;
+    let target = 0;
+
+    function measure() {
+      const rect = footer!.getBoundingClientRect();
+      // 0 when the footer's top reaches the bottom of the screen, 1 when the
+      // page is scrolled to its end (the footer's bottom meets the screen's).
+      target = clamp((window.innerHeight - rect.top) / Math.min(rect.height, window.innerHeight));
+    }
+
+    function paint() {
+      footer!.style.setProperty('--p', now.toFixed(4));
+    }
+
+    let running = false;
+    let last = 0;
+    function frame(t: number) {
+      const dt = last ? Math.min(64, t - last) : 16.7;
+      last = t;
+      const k = 1 - Math.pow(1 - FOLLOW, dt / 16.7);
+      const d = target - now;
+      const moving = Math.abs(d) > 0.0005;
+      now = moving ? now + d * k : target;
+      paint();
+      if (moving) requestAnimationFrame(frame);
+      else { running = false; last = 0; }
+    }
+    function update() {
+      measure();
+      if (!running) { running = true; requestAnimationFrame(frame); }
+    }
+
+    // Only listen while the footer is near the viewport.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+      } else {
+        window.removeEventListener('scroll', update);
+        window.removeEventListener('resize', update);
+      }
+      update();
+    }, { rootMargin: '20% 0px' }).observe(footer);
+    paint();
+    update();
+  }
+</script>
+
+<style>
+  /* Anton en mayúsculas: ~0.43 em por letra, así cuatro letras llenan el ancho. */
+  .footer-mark {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-headline);
+    text-transform: uppercase;
+    font-size: 41vw;
+    line-height: 0.74;
+    margin-inline: -0.02em;
+    margin-bottom: -0.06em;
+    color: var(--bu-text-primary);
+    user-select: none;
+  }
+  .footer-mark span { display: block; }
+
+  /* Text layers stay above the wordmark while they cross paths. */
+  .footer-layer { position: relative; z-index: 1; }
+
+  /* --p: 0 = footer just entering, 1 = end of page. Only while animating. */
+  .is-parallax .footer-layer {
+    transform: translateY(calc((1 - var(--p, 0)) * var(--depth, 0) * 1px));
+    opacity: calc(0.2 + 0.8 * var(--p, 0));
+  }
+  .is-parallax [data-depth="40"] { --depth: 40; }
+  .is-parallax [data-depth="80"] { --depth: 80; }
+
+  .footer-fracture { transform-origin: left center; }
+  .is-parallax .footer-fracture { transform: scaleX(clamp(0, var(--p, 0) * 1.6 - 0.4, 1)); }
+
+  /* Cada letra arranca un poco después de la anterior y sube desde abajo. */
+  .is-parallax .footer-mark span {
+    --l: clamp(0, var(--p, 0) * 1.6 - var(--i) * 0.15, 1);
+    transform: translateY(calc((1 - var(--l)) * 85%));
+    will-change: transform;
+  }
+</style>

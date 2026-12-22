@@ -160,7 +160,7 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
          (CTA de la nav, CTA de los casos, sección «Hablemos» de la landing)
          lo abre desde cualquier página. -->
     <Contact />
-    <!-- Nav mode: the bar inherits the mode (dark/light) of the section under it. -->
+    <!-- Nav mode: the bar takes the opposite mode (dark/light) of the section under it. -->
     <script is:inline>
       (function () {
         var nav = document.querySelector('[data-nav]');
@@ -175,9 +175,14 @@ const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
             return;
           }
           var y = nav.getBoundingClientRect().height / 2;
+          // Nearest themed ancestor of what's under the bar; overlays without a
+          // theme (dev toolbar, extensions) are skipped.
+          var THEMED = '.bu-dark, .bu-light, .on-dark';
           var under = document.elementsFromPoint(window.innerWidth / 2, y)
-            .find(function (el) { return !nav.contains(el); });
-          var dark = !!(under && under.closest('.bu-dark, .on-dark'));
+            .find(function (el) { return !nav.contains(el) && el.closest(THEMED); });
+          var section = under && under.closest(THEMED);
+          // Contrast: a light bar over dark sections, a dark one over light.
+          var dark = !(section && section.matches('.bu-dark, .on-dark'));
           nav.classList.toggle('bu-dark', dark);
           nav.classList.toggle('bu-light', !dark);
         }

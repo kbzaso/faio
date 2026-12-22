@@ -21,7 +21,7 @@ const items = [
 const isCurrent = (match: string) =>
   !!match && (Astro.url.pathname === match || Astro.url.pathname === match + '/');
 ---
-<header data-nav class="site-nav bu-light fixed top-0 left-0 right-0 z-50 h-16 lg:h-[88px] px-6 lg:px-12 flex items-center justify-between border-b border-bu-subtle">
+<header data-nav class="site-nav bu-dark fixed top-0 left-0 right-0 z-50 h-16 lg:h-[88px] px-6 lg:px-12 flex items-center justify-between border-b border-bu-subtle">
   <a href={home} class="flex items-center gap-4" aria-label="FAIO">
     <span class="t-display-s !text-[2rem] lg:!text-[2.5rem]">FAIO</span>
     <span data-lang-fade class="t-label-s text-bu-muted hidden sm:block">{t.landing.brand.line1}<br />{t.landing.brand.line2}</span>
