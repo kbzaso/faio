@@ -350,7 +350,7 @@ export const en = {
       tag: "Philosophy",
       meta: "(03)  Kintsugi — repairing what broke with gold",
       title: ["Mistakes", "build", "too."],
-      body: "Getting it wrong is part of the method: fall, correct and come back stronger. As in kintsugi, the fracture isn't hidden; it's repaired in gold and becomes part of the piece.",
+      body: "Getting it wrong is part of the method: fall, learn and correct. It's through error that we move toward the solution.",
     },
     deliverables: {
       label: "What we deliver",

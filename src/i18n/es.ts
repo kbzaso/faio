@@ -94,7 +94,7 @@ export const es: Dictionary = {
     titleLine1: "Pensamos antes",
     titleLine2: "de dibujar.",
     paragraphs: [
-      "FAIO es un estudio de branding boutique fundado sobre una sola convicción: que el diseño sin estrategia es decoración. Hemos construido identidades para empresas SaaS levantando su Serie B, marcas de consumo entrando en nuevas categorías y fundadores que saben exactamente quiénes son — solo necesitan que el mundo también lo vea.",
+      "FAIO es un estudio de branding boutique fundado sobre una sola convicción: que el diseño sin estrategia es decoración. Marcas de consumo entrando en nuevas categorías y fundadores que saben exactamente quiénes son — solo necesitan que el mundo también lo vea.",
       "Somos un equipo pequeño por decisión propia. Cada proyecto recibe atención senior desde el primer día. Nada de traspasos a diseñadores junior a las seis semanas. Hablas con las personas que hacen el trabajo.",
       "Nuestro proceso es riguroso y nuestras opiniones son firmes. Te vamos a contradecir cuando algo no esté bien — porque nuestro trabajo es proteger tu marca, no hacerte sentir cómodo.",
     ],
@@ -355,7 +355,7 @@ export const es: Dictionary = {
       tag: "Filosofía",
       meta: "(03)  Kintsugi — reparar con oro lo que se rompió",
       title: ["También", "el error", "construye."],
-      body: "Equivocarse es parte del método: caer, corregir y volver más fuerte. Como en el kintsugi, la fractura no se esconde; se repara en oro y pasa a ser parte de la pieza.",
+      body: "Equivocarse es parte del método: caer, aprender y corregir. Es a través del error que avanzamos a la solución.",
     },
     deliverables: {
       label: "Qué entregamos",

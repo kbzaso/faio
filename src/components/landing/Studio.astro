@@ -30,8 +30,8 @@ const showQuote = false;
     <p class="t-label text-bu-muted">{s.clients}</p>
     <ul class="grid grid-cols-2 lg:grid-cols-4 gap-6">
       {clients.map((c) => (
-        <li class="border border-bu-subtle h-[160px] flex items-center justify-center p-4">
-          <img src={c.logo} alt={c.name} loading="lazy" class:list={['h-14 w-auto max-w-[70%] object-contain', c.invert && 'invert hue-rotate-180']} />
+        <li class="h-[160px] flex items-center justify-center p-4">
+          <img src={c.logo} alt={c.name} loading="lazy" class="h-14 w-auto max-w-[70%] object-contain brightness-0 invert" />
         </li>
       ))}
     </ul>

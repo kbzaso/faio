@@ -6,6 +6,11 @@ see [Releasing](README.md#releasing).
 
 ## [Unreleased]
 
+### Changed
+
+- The favicon is now the F of the FAIO logotype, cream on anthracite
+- Client logos in the studio section are all white, without borders
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
