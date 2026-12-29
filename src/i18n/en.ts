@@ -137,6 +137,12 @@ export const en = {
         desc: "Website design, UI systems, and digital brand implementation. Strategy-led and built to convert.",
         features: ["Website design", "UI/component system", "Responsive specs", "Developer handoff"],
       },
+      {
+        title: "Brand Content",
+        // hidden-prices: no price defined yet for this service.
+        desc: "Reels, shorts, videos, and video ads built on your identity and voice. Strategy sets what to say; the visual system sets how it looks in every format.",
+        features: ["Reels and shorts", "Brand video", "Video ads", "Templates and content guide"],
+      },
       /* hidden-sprint: Brand Sprint is parked. Restore this entry, its
          `contact.form.serviceOptions.sprint` option, and switch the services
          grid in Services.astro back to four columns.
@@ -209,6 +215,7 @@ export const en = {
         identity: "Brand Identity",
         strategy: "Brand Strategy",
         digital: "Digital Design",
+        content: "Brand Content",
         // hidden-sprint: no Brand Sprint card, so nothing to pick here.
         // sprint: "Brand Sprint",
         unsure: "Not sure yet",

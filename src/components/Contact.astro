@@ -146,6 +146,7 @@ const inputClass =
             <option value={f.serviceOptions.identity}>{f.serviceOptions.identity}</option>
             <option value={f.serviceOptions.strategy}>{f.serviceOptions.strategy}</option>
             <option value={f.serviceOptions.digital}>{f.serviceOptions.digital}</option>
+            <option value={f.serviceOptions.content}>{f.serviceOptions.content}</option>
             {/* hidden-sprint: restore with the Brand Sprint service card */}
             <option value={f.serviceOptions.unsure}>{f.serviceOptions.unsure}</option>
           </select>
@@ -219,6 +220,9 @@ const inputClass =
       const trigger = event.target.closest('[data-open-contact]');
       if (!trigger) return;
       event.preventDefault();
+      // A service card's CTA arrives with its service already picked.
+      const service = dialog.querySelector('#service');
+      if (trigger.dataset.service && service) service.value = trigger.dataset.service;
       open();
     });
     dialog.querySelector('[data-close-contact]').addEventListener('click', () => dialog.close());

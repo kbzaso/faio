@@ -144,6 +144,12 @@ export const es: Dictionary = {
         desc: "Diseño de sitios web, sistemas de UI e implementación digital de la marca. Guiado por estrategia y construido para convertir.",
         features: ["Diseño de sitio web", "Sistema de UI y componentes", "Especificaciones responsive", "Entrega a desarrollo"],
       },
+      {
+        title: "Contenido de Marca",
+        // hidden-prices: no price defined yet for this service.
+        desc: "Reels, shorts, videos y anuncios en video producidos sobre tu identidad y tu voz. La estrategia define qué decir; el sistema visual, cómo se ve en cada formato.",
+        features: ["Reels y shorts", "Video de marca", "Anuncios en video", "Plantillas y guía de contenido"],
+      },
       /* hidden-sprint: Brand Sprint is parked. Restore this entry, its
          `contact.form.serviceOptions.sprint` option, and switch the services
          grid in Services.astro back to four columns.
@@ -216,6 +222,7 @@ export const es: Dictionary = {
         identity: "Identidad de Marca",
         strategy: "Estrategia de Marca",
         digital: "Diseño Digital",
+        content: "Contenido de Marca",
         // hidden-sprint: no Brand Sprint card, so nothing to pick here.
         // sprint: "Brand Sprint",
         unsure: "Aún no lo sé",
