@@ -353,7 +353,7 @@ export const es: Dictionary = {
     },
     philosophy: {
       tag: "Filosofía",
-      meta: "(03)  Kintsugi — reparar con oro lo que se rompió",
+      meta: "Nuestra mentalidad",
       title: ["También", "el error", "construye."],
       body: "Equivocarse es parte del método: caer, aprender y corregir. Es a través del error que avanzamos a la solución.",
     },

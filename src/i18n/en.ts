@@ -348,7 +348,7 @@ export const en = {
     },
     philosophy: {
       tag: "Philosophy",
-      meta: "(03)  Kintsugi — repairing what broke with gold",
+      meta: "Our mentality",
       title: ["Mistakes", "build", "too."],
       body: "Getting it wrong is part of the method: fall, learn and correct. It's through error that we move toward the solution.",
     },

@@ -3,21 +3,42 @@
  * Foto (Figma 9:63). Con `src`, la imagen en blanco y negro de alto contraste
  * (dentro de un `.group`, recupera el color al pasar el cursor).
  * Sin `src`, el placeholder del diseño: el rótulo describe qué foto va.
+ * Un `src` importado (ImageMetadata) pasa por <Image>: formatos y tamaños
+ * optimizados en el build; una ruta en texto se sirve tal cual.
  */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
 interface Props {
   label: string;
-  src?: string;
+  src?: string | ImageMetadata;
   alt?: string;
   loading?: 'eager' | 'lazy';
   /** Tamaño real de la imagen, para reservar el espacio (por defecto 1600×900). */
   width?: number;
   height?: number;
+  /** Ancho que ocupa en pantalla, para el srcset de las imágenes importadas. */
+  sizes?: string;
+  fetchpriority?: 'high' | 'low' | 'auto';
   class?: string;
 }
-const { label, src, alt = '', loading = 'lazy', width = 1600, height = 900, class: className } = Astro.props;
+const { label, src, alt = '', loading = 'lazy', width = 1600, height = 900, sizes = '100vw', fetchpriority, class: className } = Astro.props;
+const imgClass = 'absolute inset-0 w-full h-full object-cover grayscale contrast-125 transition-[filter,scale] duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.03]';
 ---
 <div class:list={['relative overflow-hidden border border-bu-subtle bg-hormigon-900 flex items-center justify-center p-4', className]}>
-  {src
+  {src && typeof src !== 'string'
+    ? <Image
+        src={src}
+        alt={alt}
+        widths={[400, 600, 800].filter((w) => w <= src.width)}
+        sizes={sizes}
+        format="avif"
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding="async"
+        class={imgClass}
+      />
+    : src
     ? <img
         src={src}
         alt={alt}
@@ -25,7 +46,7 @@ const { label, src, alt = '', loading = 'lazy', width = 1600, height = 900, clas
         height={height}
         loading={loading}
         decoding="async"
-        class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 transition-[filter,scale] duration-500 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-[1.03]"
+        class={imgClass}
       />
     : <p class="t-label-s text-concreto-400 text-center whitespace-pre-line">{label.replace(' / ', '\n')}</p>}
 </div>
