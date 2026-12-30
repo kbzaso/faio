@@ -317,6 +317,7 @@ export const en = {
   },
   // Landing — Brutalismo urbano (Figma "Landing — FAIO", node 10:67).
   landing: {
+    clients: "Brands we work with",
     brand: { line1: "Creative studio", line2: "Santiago, CL" },
     hero: {
       metaLeft: "FAIO — Creative studio",
@@ -381,7 +382,6 @@ export const en = {
       body: "We work with tech startups, education projects, fintech and healthtech, cultural events and brands on their way to professionalizing.",
       disciplines: ["Visual brand identity", "Audiovisual pre and post production", "Social media"],
       cta: "Meet the studio",
-      clients: "Brands we work with",
     },
     contact: {
       meta: "(Contact)",
@@ -395,7 +395,6 @@ export const en = {
       nav: "Navigation",
       contact: "Contact",
       social: "Social",
-      city: "Santiago, Chile",
       studio: "FAIO — Creative studio",
       tagline: "Systems, not pieces.",
     },

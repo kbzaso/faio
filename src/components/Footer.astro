@@ -20,9 +20,9 @@ const nav = [
   { href: link('#contact'), label: t.nav.contact },
 ];
 
-// TODO: add the profile URLs; until then the networks render as plain text.
+// TODO: add the LinkedIn and Behance URLs; until then they render as plain text.
 const social: { label: string; href?: string }[] = [
-  { label: 'Instagram' },
+  { label: 'Instagram', href: 'https://www.instagram.com/estudiofaio' },
   { label: 'LinkedIn' },
   { label: 'Behance' },
 ];
@@ -40,8 +40,9 @@ const social: { label: string; href?: string }[] = [
       <div class="flex flex-col gap-3">
         <p class="t-label-s text-bu-muted">{f.contact}</p>
         <ul class="t-label">
-          <li><a href={link('#contact')} class="hover:text-bu-accent transition-colors">faio.cl</a></li>
-          <li>{f.city}</li>
+          <!-- El correo no viaja completo en el HTML: el script lo arma en el navegador.
+               Sin JS se lee «hola [at] faio.cl», que los recolectores por regex no reconocen. -->
+          <li><a data-email="faio.cl|hola" class="hover:text-bu-accent transition-colors">hola [at] faio.cl</a></li>
         </ul>
       </div>
       <div class="flex flex-col gap-3">
@@ -64,6 +65,13 @@ const social: { label: string; href?: string }[] = [
 </footer>
 
 <script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-email]')) {
+    const [domain, user] = a.dataset.email!.split('|');
+    const address = `${user}@${domain}`;
+    a.href = `mailto:${address}`;
+    a.textContent = address;
+  }
+
   const footer = document.querySelector<HTMLElement>('[data-footer]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

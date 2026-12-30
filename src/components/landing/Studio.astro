@@ -1,9 +1,8 @@
 ---
-// 05 Estudio (Figma 10:232): presentación, clientes y testimonio.
+// 05 Estudio (Figma 10:232): presentación y testimonio.
 import Encabezado from '../ui/Encabezado.astro';
 import Foto from '../ui/Foto.astro';
 import Button from '../ui/Button.astro';
-import { clients } from '../../data/clients';
 import { getLangFromUrl, useTranslations, localizePath } from '../../i18n';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -24,17 +23,6 @@ const showQuote = false;
       </ul>
       <Button variant="secundario" href={localizePath('/about', lang)}>{s.cta}</Button>
     </div>
-  </div>
-
-  <div class="flex flex-col gap-4">
-    <p class="t-label text-bu-muted">{s.clients}</p>
-    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-6">
-      {clients.map((c) => (
-        <li class="h-[160px] flex items-center justify-center p-4">
-          <img src={c.logo} alt={c.name} loading="lazy" class="h-14 w-auto max-w-[70%] object-contain brightness-0 invert" />
-        </li>
-      ))}
-    </ul>
   </div>
 
   {showQuote && (

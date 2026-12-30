@@ -95,7 +95,7 @@ export const es: Dictionary = {
     titleLine2: "de dibujar.",
     paragraphs: [
       "FAIO es un estudio de branding boutique fundado sobre una sola convicción: que el diseño sin estrategia es decoración. Marcas de consumo entrando en nuevas categorías y fundadores que saben exactamente quiénes son — solo necesitan que el mundo también lo vea.",
-      "Somos un equipo pequeño por decisión propia. Cada proyecto recibe atención senior desde el primer día. Nada de traspasos a diseñadores junior a las seis semanas. Hablas con las personas que hacen el trabajo.",
+      "Somos un equipo pequeño por decisión propia. Cada proyecto recibe atención senior desde el primer día. Hablas con las personas que hacen el trabajo.",
       "Nuestro proceso es riguroso y nuestras opiniones son firmes. Te vamos a contradecir cuando algo no esté bien — porque nuestro trabajo es proteger tu marca, no hacerte sentir cómodo.",
     ],
     stats: [
@@ -322,6 +322,7 @@ export const es: Dictionary = {
     },
   },
   landing: {
+    clients: "Marcas con las que trabajamos",
     brand: { line1: "Estudio creativo", line2: "Santiago, CL" },
     hero: {
       metaLeft: "FAIO — Estudio creativo",
@@ -386,7 +387,6 @@ export const es: Dictionary = {
       body: "Trabajamos con startups tecnológicas, proyectos educativos, fintech y healthtech, eventos culturales y marcas en proceso de profesionalización.",
       disciplines: ["Identidad visual de marca", "Pre y post producción audiovisual", "Redes sociales"],
       cta: "Conoce el estudio",
-      clients: "Marcas con las que trabajamos",
     },
     contact: {
       meta: "(Contacto)",
@@ -400,7 +400,6 @@ export const es: Dictionary = {
       nav: "Navegación",
       contact: "Contacto",
       social: "Redes",
-      city: "Santiago de Chile",
       studio: "FAIO — Estudio creativo",
       tagline: "Sistemas, no piezas.",
     },
