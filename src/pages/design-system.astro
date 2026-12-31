@@ -9,20 +9,16 @@ import { works } from '../data/work';
 
 const principles = [
   ['Estructura a la vista', 'Bordes, índices y retícula son parte del diseño. Nada se esconde detrás de sombras, degradados o esquinas redondeadas.'],
-  ['La fractura es oro', 'El error se muestra y se repara en dorado. Una sola línea por composición: es firma, no decoración.'],
+  ['El error construye', 'El error se muestra, se aprende y se corrige. Un solo trazo dorado por composición: es firma, no decoración.'],
   ['La calle como soporte', 'Fotografía de arquitectura en alto contraste y una palabra en marcador. Lo demás es silencio y tipografía.'],
 ];
 
 const colors = [
   ['Hormigón negro', 'hormigon/900', '#141413'],
-  ['Antracita', 'antracita/800', '#2C2C2A'],
-  ['Grafito', 'grafito/600', '#4A4A46'],
   ['Concreto', 'concreto/400', '#8A8880'],
-  ['Concreto claro', 'concreto/200', '#C9C6BC'],
   ['Crema roto', 'crema/100', '#F1EFE8'],
-  ['Tierra quemada', 'tierra/500', '#D85A30'],
-  ['Tierra profunda', 'tierra/700', '#A8401D'],
-  ['Fractura dorada', 'oro/500', '#EF9F27'],
+  ['Rojo señal', 'rojo/500', '#FD2828'],
+  ['Trazo dorado', 'oro/500', '#F5B83D'],
 ];
 
 const type = [
@@ -48,8 +44,8 @@ const borders = [
 const rules = [
   'Radio 0 en todo. Sin sombras difusas ni degradados.',
   'Titulares en Anton, mayúsculas, interlineado entre 100 % y 104 %: compacto, pero con aire para tildes y eñes.',
-  'Un solo color de acento por vista: tierra quemada.',
-  'El oro se usa solo como línea de fractura (2–4 px). Nunca como fondo ni como texto corrido.',
+  'Un solo color de acento por vista: rojo señal.',
+  'El oro se usa solo como trazo (2–4 px). Nunca como fondo ni como texto corrido.',
   'Marcador: una palabra por composición, rotada entre −4° y −8°, sobre el titular.',
   'Metadatos (índices, fechas, coordenadas) siempre en JetBrains Mono 10–12 px, mayúsculas.',
   'Fotografía en blanco y negro, alto contraste: arquitectura y calle. Sin stock corporativo.',
@@ -87,7 +83,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <!-- 02 Color -->
       <section aria-labelledby="s-color" class="border-t border-bu-subtle pt-6 flex flex-col gap-8">
         <h2 id="s-color" class="t-label flex gap-4"><span class="text-bu-accent">02</span><span>Color</span></h2>
-        <ul class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-y-6">
+        <ul class="grid grid-cols-2 sm:grid-cols-5 gap-y-6">
           {colors.map(([name, token, hex]) => (
             <li class="flex flex-col gap-2 min-w-0">
               <div class="h-[140px] w-full border border-bu-subtle" style={`background:${hex}`}></div>
@@ -97,7 +93,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ))}
         </ul>
         <p class="t-body-m text-bu-muted max-w-[880px]">
-          Proporción: 70 % neutro (antracita o crema) · 20 % contraste · 10 % tierra quemada. El oro no supera el 1 % de la superficie.
+          Cinco colores. Proporción: 70 % neutro (hormigón o crema) · 20 % contraste · 10 % rojo señal. El oro no supera el 1 % de la superficie.
         </p>
       </section>
 

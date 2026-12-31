@@ -47,7 +47,7 @@ export const works: Work[] = [
     },
     image: "/work/5lc.webp", // TODO: replace studio placeholder with the real project cover
     color: "#231a10",
-    accent: "#D85A30",
+    accent: "#FD2828",
     year: "2024", // TODO: confirm the real year
   },
   {
@@ -67,7 +67,7 @@ export const works: Work[] = [
     },
     image: "/work/ticket-validator.webp", // TODO: replace studio placeholder with the real project cover
     color: "#1f1009",
-    accent: "#EF9F27",
+    accent: "#F5B83D",
     year: "2024", // TODO: confirm the real year
   },
   {
@@ -87,7 +87,7 @@ export const works: Work[] = [
     },
     image: "/work/boveda-secreta.webp", // TODO: replace studio placeholder with the real project cover
     color: "#1a1208",
-    accent: "#D85A30",
+    accent: "#FD2828",
     year: "2024", // TODO: confirm the real year
   },
   {
@@ -107,7 +107,7 @@ export const works: Work[] = [
     },
     image: "/work/viviana-palominos.webp", // TODO: replace studio placeholder with the real project cover
     color: "#231a10",
-    accent: "#EF9F27",
+    accent: "#F5B83D",
     year: "2024", // TODO: confirm the real year
   },
   {
@@ -127,7 +127,7 @@ export const works: Work[] = [
     },
     image: "/work/vge.webp", // TODO: replace studio placeholder with the real project cover
     color: "#1f1009",
-    accent: "#D85A30",
+    accent: "#FD2828",
     year: "2024", // TODO: confirm the real year
   },
 ];

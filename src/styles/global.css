@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 /* ── Paleta FAIO ──────────────────────────────────────────────
-   Nace del kintsugi: base material (papel, carbón, tierra) y una
-   sola línea dorada que marca el porqué. Proporción 60 / 30 / 8 / 2.
+   Cinco colores (Figma FAIO, nodo 6:4): hormigón, concreto, crema,
+   rojo señal y un trazo dorado. Proporción 70 / 20 / 10, oro ≤1 %.
    Sin #FFFFFF ni #000000. */
 @theme {
-  --color-crema: #F1EFE8;        /* Crema roto — base, ~60% */
-  --color-antracita: #2C2C2A;    /* Antracita — estructura, ~30% */
-  --color-tierra: #D85A30;       /* Tierra quemada — acento, ~8% */
-  --color-fractura: #EF9F27;     /* Fractura dorada — firma, ≤2%. Línea, nunca superficie */
-  /* Alias heredados: apuntan a los valores de Brutalismo urbano. */
-  --color-piedra: #C9C6BC;       /* = concreto/200 */
-  --color-ceniza: #4A4A46;       /* = grafito/600 (texto secundario sobre claro) */
-  --color-tierra-profunda: #A8401D; /* = tierra/700 */
-  --color-grafito: #4A4A46;      /* = grafito/600 */
+  --color-crema: #F1EFE8;        /* Crema roto — base clara */
+  --color-antracita: #141413;    /* = hormigon/900 — estructura y texto sobre claro */
+  --color-tierra: #FD2828;       /* = rojo/500 — acento */
+  --color-fractura: #F5B83D;     /* = oro/500 — firma, ≤1%. Línea, nunca superficie */
+  /* Alias heredados: apuntan a los cinco primitivos de Brutalismo urbano. */
+  --color-piedra: #8A8880;       /* = concreto/400 */
+  --color-ceniza: #141413;       /* = hormigon/900 (texto secundario sobre claro) */
+  --color-tierra-profunda: #FD2828; /* = rojo/500 */
+  --color-grafito: #8A8880;      /* = concreto/400 */
 
   --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-body: 'Archivo Variable', 'Archivo', 'Helvetica Neue', sans-serif;
@@ -37,22 +37,21 @@
 
 :root {
   --surface: #F1EFE8;
-  --surface-raised: #C9C6BC;
-  --ink: #2C2C2A;
-  --ink-2: #4A4A46;
+  --surface-raised: #F1EFE8;
+  --ink: #141413;
+  --ink-2: #141413;
   --line: #8A8880;
-  --link: #A8401D;
+  --link: #FD2828;
 }
 
-/* Sección inversa: antracita como base, grafito elevado, el dorado
-   gana protagonismo como texto destacado. */
+/* Sección inversa: hormigón como base, el rojo señal como acento. */
 .on-dark {
-  --surface: #2C2C2A;
-  --surface-raised: #4A4A46;
+  --surface: #141413;
+  --surface-raised: #141413;
   --ink: #F1EFE8;
   --ink-2: #8A8880;
-  --line: #4A4A46;
-  --link: #D85A30;
+  --line: #8A8880;
+  --link: #FD2828;
   background: var(--surface);
   color: var(--ink);
 }
@@ -73,7 +72,7 @@
 
   html {
     background: #F1EFE8;
-    color: #2C2C2A;
+    color: #141413;
     font-family: var(--font-body);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -109,7 +108,7 @@
   img, svg { display: block; }
 
   /* Superficies del navegador, con la paleta */
-  ::selection { background: #D85A30; color: #141413; }
+  ::selection { background: #FD2828; color: #141413; }
 
   :focus-visible {
     outline: 2px solid var(--link);
@@ -122,10 +121,10 @@
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-track { background: #F1EFE8; }
   ::-webkit-scrollbar-thumb { background: #8A8880; border: 2px solid #F1EFE8; border-radius: 0; }
-  ::-webkit-scrollbar-thumb:hover { background: #5F5E5A; }
+  ::-webkit-scrollbar-thumb:hover { background: #141413; }
   html { scrollbar-color: #8A8880 #F1EFE8; }
 
-  input, textarea, select { caret-color: #D85A30; }
+  input, textarea, select { caret-color: #FD2828; }
 }
 
 /* ── Tipografía utilitaria (clases heredadas, ahora en Anton) ── */
@@ -166,7 +165,7 @@
 }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-primary { background: #D85A30; color: #141413; }
+.btn-primary { background: #FD2828; color: #141413; }
 .btn-primary:hover { background: var(--ink); color: var(--surface); }
 .btn-ghost { box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); color: var(--surface); }
@@ -324,14 +323,10 @@ html.lang-in [data-lang-fade]  { animation: lang-text-in 0.75s cubic-bezier(0.33
 /* Primitivos */
 @theme {
   --color-hormigon-900: #141413;  /* Hormigón negro */
-  --color-antracita-800: #2C2C2A; /* Antracita */
-  --color-grafito-600: #4A4A46;   /* Grafito */
   --color-concreto-400: #8A8880;  /* Concreto */
-  --color-concreto-200: #C9C6BC;  /* Concreto claro */
   --color-crema-100: #F1EFE8;     /* Crema roto */
-  --color-tierra-500: #D85A30;    /* Tierra quemada — único acento por vista */
-  --color-tierra-700: #A8401D;    /* Tierra profunda */
-  --color-oro-500: #EF9F27;       /* Fractura dorada — solo línea de 2–4 px, ≤1 % */
+  --color-rojo-500: #FD2828;      /* Rojo señal — único acento por vista */
+  --color-oro-500: #F5B83D;       /* Trazo dorado — solo línea de 2–4 px, ≤1 % */
 
   --font-headline: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
   --font-text: 'Archivo Variable', 'Archivo', 'Helvetica Neue', sans-serif;
@@ -365,27 +360,28 @@ html.lang-in [data-lang-fade]  { animation: lang-text-in 0.75s cubic-bezier(0.33
 @layer base {
 .bu-dark,
 html[data-nav-hold="dark"] .site-nav {
-  --bu-bg-base: #2C2C2A;
-  --bu-bg-accent: #D85A30;
+  --bu-bg-base: #141413;
+  --bu-bg-accent: #FD2828;
   --bu-text-primary: #F1EFE8;
   --bu-text-muted: #8A8880;
-  --bu-text-accent: #D85A30;
+  --bu-text-accent: #FD2828;
   --bu-text-on-accent: #141413;
   --bu-border-strong: #F1EFE8;
-  --bu-border-subtle: #4A4A46;
+  --bu-border-subtle: #8A8880;
   background: var(--bu-bg-base);
   color: var(--bu-text-primary);
 }
 .bu-light,
 html[data-nav-hold="light"] .site-nav {
   --bu-bg-base: #F1EFE8;
-  --bu-bg-accent: #D85A30;
-  --bu-text-primary: #2C2C2A;
-  --bu-text-muted: #4A4A46;
-  /* Tierra quemada sobre crema da 3.4:1: en texto pequeño se usa tierra profunda. */
-  --bu-text-accent: #A8401D;
+  --bu-bg-accent: #FD2828;
+  --bu-text-primary: #141413;
+  /* Concreto sobre crema no llega a AA: en claro el texto secundario es hormigón. */
+  --bu-text-muted: #141413;
+  /* Rojo señal sobre crema da 3.3:1: AA solo en texto grande (≥24 px). */
+  --bu-text-accent: #FD2828;
   --bu-text-on-accent: #141413;
-  --bu-border-strong: #2C2C2A;
+  --bu-border-strong: #141413;
   --bu-border-subtle: #8A8880;
   background: var(--bu-bg-base);
   color: var(--bu-text-primary);
@@ -441,4 +437,4 @@ html[data-nav-hold="light"] .site-nav {
 }
 
 /* Fractura: el único gesto que rompe la grilla. Línea dorada de 2–4 px. */
-.bu-fracture { height: 3px; background: #EF9F27; }
+.bu-fracture { height: 3px; background: #F5B83D; }

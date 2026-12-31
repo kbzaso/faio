@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1060">
-  <!-- The F of public/logo.svg, same outlines, centred on an antracita tile -->
-  <rect width="1060" height="1060" rx="200" fill="#2C2C2A"/>
-  <path fill="#F1EFE8" transform="translate(211.25 860)" d="M73.2 0V-660H216.8V0ZM141.5 -247V-365H526.5V-247ZM141.5 -537V-660H564.3V-537Z"/>
+  <!-- The F of public/logo.svg, same outlines, in rojo señal, centred on a hormigón tile -->
+  <rect width="1060" height="1060" rx="200" fill="#141413"/>
+  <path fill="#FD2828" transform="translate(211.25 860)" d="M73.2 0V-660H216.8V0ZM141.5 -247V-365H526.5V-247ZM141.5 -537V-660H564.3V-537Z"/>
 </svg>
